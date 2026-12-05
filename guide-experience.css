@@ -133,3 +133,26 @@
 .build-hero-frame img { position:absolute; display:block; max-width:none !important; object-fit:fill; }
 .build-hero-art { position:absolute; inset:0; }
 .build-commander figcaption { margin-top:11px; color:#dcc599; font:600 11px/1.4 "Segoe UI",Arial,sans-serif; letter-spacing:.025em; }
+
+.talent-tree-card { width:min(100%,582px); }
+.talent-tree-frame { display:block; position:relative; overflow:hidden; aspect-ratio:582 / 515; background:#10223b; }
+.talent-tree-frame img { position:absolute; top:0; left:-3.78%; width:107.56%; height:auto; max-width:none; max-height:none; margin:0; aspect-ratio:626 / 515; }
+.talent-boot-marker { position:absolute; width:8.5%; aspect-ratio:1; border:2px solid #ffda88; border-radius:50%; box-shadow:0 0 0 2px #1b2032,0 0 10px #ffda8877; transform:translate(-50%,-50%); pointer-events:none; }
+.talent-boot-marker.upper { left:84.71%; top:65.73%; }
+.talent-boot-marker.lower { left:76.55%; top:80%; }
+.talent-tree-card figcaption { padding:14px 16px 16px; }
+.guide-image-viewer .talent-tree-frame { width:min(582px,82vw,66vh); margin:12px auto; }
+
+.talent-boot-marker::after { content:""; position:absolute; width:65%; height:42%; top:50%; left:105%; background:#ffda88; clip-path:polygon(0 50%,36% 0,36% 37%,100% 37%,100% 63%,36% 63%,36% 100%); transform:translateY(-50%); }
+.talent-image-tip { position:absolute; right:2%; bottom:2%; max-width:31%; padding:1.2% 1.5%; border:1px solid #9d8454; border-radius:5px; background:#10223b; color:#ffecbf; font-size:clamp(11px,2.7cqw,16px); line-height:1.22; }
+.talent-tree-frame { container-type:inline-size; }
+
+.talent-tree-edge { position:absolute; top:42.5%; width:7.9%; height:14%; background-size:1361% auto; pointer-events:none; mask-image:linear-gradient(transparent,#000 13% 87%,transparent); }
+.talent-tree-edge.left { left:0.2%; background-position:3.99% 66%; }
+.talent-tree-edge.right { right:2.6%; background-position:98% 66%; }
+.talent-image-tip { right:1.5%; max-width:28%; }
+
+.close-connection-calculator .guide-disclosure { margin:16px 0; }
+.close-connection-calculator .guide-disclosure > .guide-calculator-fields { margin:14px 0 4px; }
+.close-connection-calculator .close-connection-results { margin:18px 0; }
+.close-connection-calculator .guide-note a { color:var(--guide-accent,#e4c78e); text-decoration:underline; }

@@ -38,15 +38,33 @@
   function button(text,fn,cls='guide-button'){const b=node('button',cls,text);b.type='button';b.addEventListener('click',fn);return b;}
   function field(label,control){const wrap=node('label','guide-field');wrap.append(node('span',null,label),control);return wrap;}
   function select(values,fn){const s=node('select');values.forEach((x,i)=>{const o=node('option',null,typeof x==='object'?x.label:String(x));o.value=typeof x==='object'?x.value:String(i);s.append(o);});s.addEventListener('change',()=>fn(s.value));return s;}
+  function talentTreeFrame(img,tip){
+    const frame=node('span','talent-tree-frame');
+    frame.append(img);
+    for(const side of ['left','right']){
+      const edge=node('span','talent-tree-edge '+side);
+      edge.setAttribute('aria-hidden','true');
+      edge.style.backgroundImage='url('+img.getAttribute('src')+')';
+      frame.append(edge);
+    }
+    if(!tip)return frame;
+    for(const position of ['upper','lower']){
+      const marker=node('span','talent-boot-marker '+position);
+      marker.setAttribute('aria-hidden','true');
+      frame.append(marker);
+    }
+    frame.append(node('span','talent-image-tip',tip));
+    return frame;
+  }
   function displayImage(im,trigger){
-    if(!im.src)return;const dialog=node('dialog','guide-image-viewer');dialog.setAttribute('aria-label',im.title);const heading=node('header');heading.append(node('strong',null,im.title),button(tr('close'),()=>dialog.close()));const img=node('img');img.src=im.src;img.alt=im.title;const full=link(tr('open'),im.src);full.target='_blank';full.rel='noopener';dialog.append(heading,img,full);document.body.append(dialog);dialog.addEventListener('close',()=>{dialog.remove();trigger?.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
+    if(!im.src)return;const dialog=node('dialog','guide-image-viewer');dialog.setAttribute('aria-label',im.title);const heading=node('header');heading.append(node('strong',null,im.title),button(tr('close'),()=>dialog.close()));const img=node('img');img.src=im.src;img.alt=im.title;const full=link(tr('open'),im.src);full.target='_blank';full.rel='noopener';dialog.append(heading,im.talentTree?talentTreeFrame(img,im.marchSpeedTip):img);dialog.append(full);document.body.append(dialog);dialog.addEventListener('close',()=>{dialog.remove();trigger?.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
   }
   function gallery(images,library=false){
     const grid=node('div',library?'guide-gallery skill-gallery':'guide-gallery');
     for(const im of images){const figure=node('figure','guide-image-card');if(im.key)figure.id='skill-'+im.key;
       if(im.stats){figure.classList.add('gear-stat-card');figure.append(node('figcaption',null,im.title),node('p','gear-meta',[im.troop,im.grade,im.slot,'Level '+im.level].join(' · ')));const stats=node('dl');for(const [name,value] of im.stats)stats.append(node('dt',null,name),node('dd',null,number(value)+'%'));figure.append(stats,button(tr('open'),e=>displayImage(im,e.currentTarget)));grid.append(figure);continue;}
-      if(im.src){const a=link('',im.src,'guide-image-link');a.setAttribute('aria-label',tr('open')+': '+im.title);const img=node('img');img.src=im.src;img.alt=im.title;img.loading='lazy';img.decoding='async';img.width=640;img.height=320;a.append(img);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();displayImage(im,a);});figure.append(a);}
-      figure.append(node('figcaption',null,im.title));if(!im.src)figure.append(node('p','guide-note',tr('noImage')));grid.append(figure);
+      if(im.src){const a=link('',im.src,'guide-image-link');a.setAttribute('aria-label',tr('open')+': '+im.title);const img=node('img');img.src=im.src;img.alt=im.title;img.loading='lazy';img.decoding='async';img.width=640;img.height=320;a.append(im.talentTree?talentTreeFrame(img,im.marchSpeedTip):img);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();displayImage(im,a);});figure.append(a);}
+      const caption=node('figcaption',null,im.title);if(im.talentTree)figure.classList.add('talent-tree-card');figure.append(caption);if(!im.src)figure.append(node('p','guide-note',tr('noImage')));grid.append(figure);
     }return grid;
   }
   function skillName(name){const im=skills.find(s=>norm(s.title)===norm(name));return im?.src?button(name,e=>displayImage(im,e.currentTarget),'guide-skill-link'):node('span','guide-skill-name',name);}
@@ -71,6 +89,86 @@
     const error=node('p','guide-error');error.setAttribute('role','status');const outputs=node('div','guide-calculator-results');outputs.setAttribute('aria-live','polite');box.append(fields,error,outputs);
     function update(){outputs.replaceChildren();const values=inputs.map(n=>n.value.trim()===''?NaN:Number(n.value));inputs.forEach((n,i)=>n.setAttribute('aria-invalid',String(!Number.isFinite(values[i])||values[i]<0)));if(!values.every(n=>Number.isFinite(n)&&n>=0)){error.textContent='Enter a number of zero or more in every field.';return;}error.textContent='';section.rates.forEach((rate,i)=>{const r=window.GULGuideCalculator.calculate(values.slice(0,4),values[i===2?5:4],rate.costs,rate.batch,rate.minutes);if(!r){error.textContent='The entered amounts are too large. Try smaller values.';return;}const card=node('div','guide-calculator-result');card.append(node('h3',null,rate.title),node('strong',null,number(r.troops)),node('span',null,'whole troops'),node('p',null,'Limited by '+r.bottlenecks.map(b=>labels[b===4?(i===2?5:4):b]).join(', ')));const dl=node('dl');r.spent.forEach((v,j)=>dl.append(node('dt',null,labels[j]),node('dd',null,number(v))));dl.append(node('dt',null,'Speedup days'),node('dd',null,number(r.days)));if(i===2)dl.append(node('dt',null,'Might increase'),node('dd',null,number(r.troops*13)));card.append(dl);outputs.append(card);});}
     update();return box;
+  }
+  function closeConnectionCalculator(section){
+    const form=node('form','guide-calculator close-connection-calculator');
+    const inputs=[];
+    function amount(label,step='1',value=''){
+      const input=node('input');
+      input.type='number';
+      input.min='0';
+      input.step=step;
+      input.inputMode=step==='1'?'numeric':'decimal';
+      input.defaultValue=value;
+      return { input, field:field(label,input) };
+    }
+    function fields(items){
+      const grid=node('div','guide-calculator-fields');
+      for(const [label,units,low,expected,high,step] of items){
+        const control=amount(label,step);
+        inputs.push({input:control.input,rates:[low/units,expected/units,high/units]});
+        grid.append(control.field);
+      }
+      return grid;
+    }
+    form.append(fields(section.items));
+    const extra=node('details','guide-disclosure');
+    extra.append(node('summary',null,'Gear and purchases'),fields(section.gear));
+    form.append(extra);
+    const options=node('div','guide-calculator-fields');
+    const target=amount('Point target (optional)');
+    const multiplier=amount('Points per die','any','10');
+    options.append(target.field,multiplier.field);
+    const clear=node('button','guide-button','Clear plan');
+    clear.type='reset';
+    const status=node('div','close-connection-results');
+    status.setAttribute('aria-live','polite');
+    form.append(options,status,clear);
+    const credit=node('p','guide-note');
+    credit.append(document.createTextNode('Estimates use player-reported drop rates. In-game results vary. '),link('View the source observations',section.source));
+    form.append(credit);
+    const format=new Intl.NumberFormat(language,{maximumFractionDigits:1});
+    function update(){
+      const controls=[...inputs.map(entry=>entry.input),target.input,multiplier.input];
+      const invalid=controls.filter(input=>!input.validity.valid);
+      controls.forEach(input=>input.setAttribute('aria-invalid',String(invalid.includes(input))));
+      if(invalid.length){status.replaceChildren(node('p','guide-error','Enter valid, non-negative amounts. Use whole numbers for item counts.'));return;}
+      const totals=[0,0,0];
+      for(const {input,rates} of inputs){
+        rates.forEach((rate,i)=>{totals[i]+=Number(input.value)*rate;});
+      }
+      const pointsPerDie=multiplier.input.value===''?10:Number(multiplier.input.value);
+      const [low,expected,high]=totals.map(dice=>dice*pointsPerDie);
+      if(![...totals,low,expected,high].every(Number.isFinite)){
+        status.replaceChildren(node('p','guide-error','These amounts are too large to calculate.'));return;
+      }
+      const metrics=node('div','guide-stats');
+      for(const [label,value] of [
+        ['Estimated points',format.format(expected)],
+        ['Expected dice',format.format(totals[1])],
+        ['Estimated point range',format.format(low)+'–'+format.format(high)]
+      ]){
+        const metric=node('div');
+        metric.append(node('strong',null,value),node('span',null,label));
+        metrics.append(metric);
+      }
+      status.replaceChildren(metrics);
+      if(target.input.value!==''){
+        const shortfall=Number(target.input.value)-expected;
+        status.append(node('p','guide-note',shortfall>0?format.format(Math.ceil(shortfall))+' more points to reach your target.':'Your estimate meets the point target.'));
+      }
+    }
+    form.addEventListener('input',update);
+    form.addEventListener('submit',event=>event.preventDefault());
+    form.addEventListener('reset',event=>{
+      event.preventDefault();
+      for(const {input} of inputs)input.value=input.defaultValue;
+      target.input.value=target.input.defaultValue;
+      multiplier.input.value=multiplier.input.defaultValue;
+      update();
+    });
+    update();
+    return form;
   }
   function renderSection(section){
     const box=node('section','guide-section');box.id=section.anchor;box.append(node('h2',null,section.title));
@@ -104,6 +202,7 @@
     } else if(section.type==='mount-plan'){
       const result=node('div'),picker=select(section.levels.map((r,i)=>({value:String(i),label:String(r.level)})),show);box.append(field('Elemental Blessing level',picker),result);function show(){const s=section.levels[Number(picker.value)];result.replaceChildren(dataTable(['Mount','XP required for level 10'],s.mounts.map((v,i)=>[i+1,v])));}show();
     } else if(section.type==='calculator')box.append(calculator(section));
+    else if(section.type==='close-connection')box.append(closeConnectionCalculator(section));
     return box;
   }
   let active=null;

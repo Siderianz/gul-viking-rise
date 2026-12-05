@@ -1,0 +1,144 @@
+{
+  "id": "close_connection",
+  "slug": "close-connection",
+  "title": "Close Connection",
+  "category": "events",
+  "intro": "Plan your event spend and estimate how many dice and points it could earn.",
+  "search": "Close Connection Close Bond Tight Bond dice event points calculator",
+  "sections": [
+    {
+      "type": "prose",
+      "title": "How the event works",
+      "anchor": "overview",
+      "paragraphs": [
+        "Close Connection is also called Close Bond or Tight Bond. Eligible actions can earn dice, which count toward your event score. Enter only what you plan to use during the event."
+      ],
+      "items": [],
+      "images": []
+    },
+    {
+      "type": "close-connection",
+      "title": "Points calculator",
+      "anchor": "calculator",
+      "source": "https://github.com/moiseev1357/viking-rise-calc/blob/main/assets/js/data.js",
+      "items": [
+        [
+          "Blades",
+          69,
+          47,
+          50,
+          53
+        ],
+        [
+          "Summon stones",
+          11,
+          1.1666666666666667,
+          1.6833333333333333,
+          2.2
+        ],
+        [
+          "Enrichment stones",
+          104,
+          3,
+          5.333333333333333,
+          8
+        ],
+        [
+          "Honing fruits",
+          361,
+          15,
+          17.77777777777778,
+          22
+        ],
+        [
+          "Rallies",
+          10,
+          1,
+          1,
+          1
+        ],
+        [
+          "Speedups (days)",
+          6,
+          1,
+          1.5,
+          2,
+          "any"
+        ],
+        [
+          "Shards",
+          102,
+          6,
+          9.5,
+          13
+        ],
+        [
+          "Traps",
+          425000,
+          3,
+          3.5,
+          4
+        ]
+      ],
+      "gear": [
+        [
+          "Base gear · Purple",
+          1,
+          5,
+          6.5,
+          8
+        ],
+        [
+          "Base gear · Gold",
+          1,
+          8,
+          11,
+          14
+        ],
+        [
+          "Monster gear · Purple",
+          1,
+          15,
+          17,
+          19
+        ],
+        [
+          "Monster gear · Gold",
+          1,
+          36,
+          39,
+          42
+        ],
+        [
+          "Blessed gear · Blue",
+          1,
+          4,
+          5,
+          6
+        ],
+        [
+          "Blessed gear · Purple",
+          1,
+          15,
+          17,
+          19
+        ],
+        [
+          "Blessed gear · Gold",
+          1,
+          36,
+          42,
+          48
+        ],
+        [
+          "Purchases (USD)",
+          16,
+          6,
+          9.5,
+          13,
+          "any"
+        ]
+      ]
+    }
+  ]
+}

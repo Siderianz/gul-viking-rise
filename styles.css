@@ -3535,7 +3535,7 @@ body:has(.harbor-hero) .hero.battlefield-hero {
   overflow: hidden !important;
   background:
     linear-gradient(180deg, rgba(2, 9, 12, .08), rgba(2, 9, 12, .12) 45%, rgba(2, 9, 12, .58) 100%),
-    url("assets/gul-cinematic-logo.png") center / cover no-repeat !important;
+    url("assets/gul-cinematic-logo-optimized.webp") center / cover no-repeat !important;
 }
 
 body:has(.harbor-hero) .hero::before {
@@ -3762,7 +3762,7 @@ body.home-revealed main {
   overflow: hidden !important;
   background:
     linear-gradient(180deg, rgba(1,7,10,.02), rgba(1,7,10,.18) 46%, rgba(1,7,10,.82) 100%),
-    url("assets/gul-cinematic-logo.png") center / cover no-repeat !important;
+    url("assets/gul-cinematic-logo-optimized.webp") center / cover no-repeat !important;
   transform: translateZ(0) scale(1.015) !important;
   opacity: 1 !important;
   transition:
@@ -4184,7 +4184,7 @@ body.home-revealed main {
   overflow: hidden !important;
   background:
     linear-gradient(180deg, rgba(1,7,10,.02), rgba(1,7,10,.14) 44%, rgba(1,7,10,.78) 100%),
-    url("assets/gul-cinematic-logo.png") center / cover no-repeat !important;
+    url("assets/gul-cinematic-logo-optimized.webp") center / cover no-repeat !important;
   animation: gulCinematicPanZoom 9s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate !important;
 }
 
@@ -5275,7 +5275,7 @@ body.home-overhaul:has(.harbor-hero) .hero.battlefield-hero {
   background:
     radial-gradient(circle at 50% 46%, rgba(255, 214, 126, .08), transparent 25rem),
     linear-gradient(180deg, rgba(1, 7, 10, .04), rgba(1, 7, 10, .18) 48%, rgba(1, 7, 10, .9) 100%),
-    url("assets/gul-cinematic-logo.png") center / cover no-repeat !important;
+    url("assets/gul-cinematic-logo-optimized.webp") center / cover no-repeat !important;
 }
 
 body.home-overhaul:has(.harbor-hero) .hero::before {
@@ -6123,7 +6123,7 @@ body.home-overhaul:has(.harbor-hero) .hero.battlefield-hero {
     radial-gradient(circle at 50% 18%, rgba(255, 216, 137, .18), transparent 15rem),
     radial-gradient(ellipse at 50% 85%, rgba(218, 113, 40, .2), transparent 34rem),
     linear-gradient(180deg, rgba(2, 7, 8, .08), rgba(2, 7, 8, .42) 42%, rgba(2, 7, 8, .96) 100%),
-    url("assets/gul-cinematic-logo.png") center 38% / cover no-repeat !important;
+    url("assets/gul-cinematic-logo-optimized.webp") center 38% / cover no-repeat !important;
   overflow: hidden !important;
 }
 
@@ -6291,7 +6291,7 @@ body.home-overhaul:has(.harbor-hero) .hero.battlefield-hero {
     radial-gradient(circle at 50% 36%, rgba(255, 206, 122, .12), transparent 15rem),
     radial-gradient(ellipse at 50% 92%, rgba(122, 42, 22, .36), transparent 34rem),
     linear-gradient(180deg, rgba(2, 7, 8, .2), rgba(2, 7, 8, .46) 44%, #020708 100%),
-    url("assets/gul-cinematic-logo.png") center 37% / min(1120px, 88vw) auto no-repeat,
+    url("assets/gul-cinematic-logo-optimized.webp") center 37% / min(1120px, 88vw) auto no-repeat,
     url("assets/leader-throne.webp") center / cover no-repeat !important;
 }
 
@@ -6335,7 +6335,7 @@ body.home-overhaul .home-scroll-cue {
     background:
       radial-gradient(circle at 50% 36%, rgba(255, 206, 122, .12), transparent 13rem),
       linear-gradient(180deg, rgba(2, 7, 8, .22), rgba(2, 7, 8, .5) 44%, #020708 100%),
-      url("assets/gul-cinematic-logo.png") center 38% / min(760px, 118vw) auto no-repeat,
+      url("assets/gul-cinematic-logo-optimized.webp") center 38% / min(760px, 118vw) auto no-repeat,
       url("assets/leader-throne.webp") center / cover no-repeat !important;
   }
   body.home-overhaul .home-welcome-line {
