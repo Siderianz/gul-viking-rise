@@ -557,7 +557,10 @@ function initLanguageGate() {
   const previous=background.map(node=>node.inert);
   background.forEach(node=>node.inert=true);
   document.body.classList.add('has-language-gate');
+  let closing=false;
   const close=(lang,chosen=false)=>{
+    if(closing)return;
+    closing=true;
 
     sessionStorage.setItem('guildWelcomeSeen','1'); applyLanguage(lang);
     if(chosen) window.dispatchEvent(new CustomEvent('guild-language-selected'));
@@ -569,7 +572,7 @@ function initLanguageGate() {
       document.body.classList.remove('has-language-gate');
       document.body.classList.add('home-revealed');
       document.querySelector('[data-language-select]')?.focus({preventScroll:true});
-    }, 920);
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 240);
   };
   const buttons=Array.from(gate.querySelectorAll('[data-lang-choice]'));
   buttons.forEach(button=>button.addEventListener('click',()=>close(button.dataset.langChoice,true)));

@@ -51,6 +51,7 @@
   let recovered = false;
   let resumeAt;
   let playAttempt = 0;
+  let retryOnGesture = false;
   const originalPage = new URL(location.href);
   const pageURL = url => url.pathname + url.search;
   const update = () => {
@@ -71,6 +72,7 @@
 
   async function play() {
     const attempt = ++playAttempt;
+    retryOnGesture = false;
     requested = true;
     waiting = true;
     failed = false;
@@ -79,6 +81,7 @@
       await audio.play();
     } catch (error) {
       if (attempt !== playAttempt || !requested || error.name === 'AbortError' || audio.error) return;
+      retryOnGesture = error.name === 'NotAllowedError';
       requested = waiting = false;
       update();
     }
@@ -140,11 +143,16 @@
       play();
     } else {
       requested = waiting = playing = false;
+      retryOnGesture = false;
       stopRecovery();
       write(localStorage, 'gulMusicMuted', '1');
       save();
       audio.pause();
     }
+  });
+  document.addEventListener('click', event => {
+    if (retryOnGesture && event.isTrusted && !button.contains(event.target) &&
+        !event.target.closest('[data-lang-choice]') && read(localStorage, 'gulMusicMuted') !== '1') play();
   });
   window.addEventListener('guild-language-selected', languageSelected);
   window.addEventListener('pagehide', save);
