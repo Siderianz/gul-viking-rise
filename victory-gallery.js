@@ -9,6 +9,13 @@
   const bar=document.createElement('div');bar.className='victory-viewer-bar';
   const caption=document.createElement('span'),close=document.createElement('button'),image=document.createElement('img');
   close.type='button';close.textContent='Close';bar.append(caption,close);viewer.append(bar,image);document.body.append(viewer);
+  function localize(){
+    const copy=window.GUL_PAGE_COPY?.[document.documentElement.lang];
+    close.textContent=copy?.['gallery.close']??'Close';
+    viewer.setAttribute('aria-label',copy?.['gallery.photo']??'KVK1 victory photo');
+  }
+  localize();
+  window.addEventListener('guild-language-change',localize);
   let active=0,trigger;
   function show(index){active=(index+photos.length)%photos.length;const a=photos[active];image.src=a.href;image.alt=a.querySelector('img').alt;caption.textContent='';}
   photos.forEach((a,i)=>a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();trigger=a;show(i);viewer.showModal();}));

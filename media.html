@@ -26,7 +26,7 @@
       <nav class="top-nav" aria-label="Основная навигация">
         <a href="index.html">Home</a>
         <a href="migration.html">Migration</a>
-        <a href="achievements.html">Achievements</a>
+        <a href="achievements.html" data-i18n="nav.achievements" data-original-english="Achievements">Achievements</a>
         <a class="active" href="media.html">Media</a>
         <a href="guides.html">Guides</a>
         <a href="kingdom.html">Leadership</a>
@@ -36,28 +36,28 @@
     <main class="page media-overhaul">
       <section class="media-hero" aria-labelledby="media-title">
         <div class="media-hero-copy">
-          <span class="page-kicker">GUL Chronicle</span>
-          <h1 id="media-title">Moments Worth the Firelight</h1>
-          <p>The gallery is built for battle shots, victory clips, rally posters, and the kind of guild memories that deserve more than a chat scroll.</p>
+          <span class="page-kicker" data-i18n="media.eyebrow" data-original-english="GUL Chronicle">GUL Chronicle</span>
+          <h1 id="media-title" data-i18n="media.title" data-original-english="Moments Worth the Firelight">Moments Worth the Firelight</h1>
+          <p data-i18n="media.intro" data-original-english="The gallery is built for battle shots, victory clips, rally posters, and the kind of guild memories that deserve more than a chat scroll.">The gallery is built for battle shots, victory clips, rally posters, and the kind of guild memories that deserve more than a chat scroll.</p>
         </div>
         <div class="media-lens-card" aria-hidden="true">
           <span class="lens-ring"></span>
           <span class="lens-glint"></span>
-          <strong>Archive</strong>
-          <small>Shots · Clips · Posters</small>
+          <strong data-i18n="gallery.archive" data-original-english="Archive">Archive</strong>
+          <small data-i18n="gallery.formats" data-original-english="Shots · Clips · Posters">Shots · Clips · Posters</small>
         </div>
       </section>
 
       <section class="victory-browser" data-media-view="root" aria-label="Media collections">
-        <a class="victory-collection" href="media.html?category=achievements#collections"><span class="page-kicker">Media collection</span><h2>Achievements</h2><p>The victories that brought us together.</p><span class="victory-text-link">Explore achievements ↗</span></a>
+        <a class="victory-collection" href="media.html?category=achievements#collections"><span class="page-kicker" data-i18n="gallery.collection" data-original-english="Media collection">Media collection</span><h2 data-i18n="nav.achievements" data-original-english="Achievements">Achievements</h2><p data-i18n="gallery.together" data-original-english="The victories that brought us together.">The victories that brought us together.</p><span class="victory-text-link" data-i18n="gallery.achievementLink" data-original-english="Explore achievements ↗">Explore achievements ↗</span></a>
       </section>
       <section class="victory-browser" id="collections" data-media-view="achievements" hidden aria-labelledby="collection-title">
-        <a class="victory-text-link" href="media.html">← All media</a><h2 id="collection-title">Achievements</h2>
-        <a class="victory-collection victory-album-cover" href="media.html?album=kvk1#kvk1"><img src="assets/kvk1/team-05-preview.webp" alt="GUL gathered at Svartalfheim"><div><span class="page-kicker">Victory album</span><h2>KVK1 Champions</h2><p>Svartalfheim. A victory shared by GUL.</p><span class="victory-text-link">Open album ↗</span></div></a>
+        <a class="victory-text-link" href="media.html" data-i18n="gallery.all" data-original-english="← All media">← All media</a><h2 id="collection-title" data-i18n="nav.achievements" data-original-english="Achievements">Achievements</h2>
+        <a class="victory-collection victory-album-cover" href="media.html?album=kvk1#kvk1"><img src="assets/kvk1/team-05-preview.webp" alt="GUL gathered at Svartalfheim"><div><span class="page-kicker" data-i18n="gallery.album" data-original-english="Victory album">Victory album</span><h2 data-i18n="gallery.champions" data-original-english="KVK1 Champions">KVK1 Champions</h2><p data-i18n="gallery.shared" data-original-english="Svartalfheim. A victory shared by GUL.">Svartalfheim. A victory shared by GUL.</p><span class="victory-text-link" data-i18n="gallery.open" data-original-english="Open album ↗">Open album ↗</span></div></a>
       </section>
       <section data-media-view="kvk1" hidden class="victory-album" id="kvk1" aria-labelledby="kvk-album-title">
-        <a class="victory-text-link" href="media.html?category=achievements#collections">← Achievements</a>
-        <div class="victory-album-heading"><div><span class="page-kicker">KVK1 Champions</span><h2 id="kvk-album-title">Svartalfheim</h2><p>Gathered as one. A moment to remember our KVK1 victory.</p></div></div>
+        <a class="victory-text-link" href="media.html?category=achievements#collections" data-i18n="gallery.back" data-original-english="← Achievements">← Achievements</a>
+        <div class="victory-album-heading"><div><span class="page-kicker" data-i18n="gallery.champions" data-original-english="KVK1 Champions">KVK1 Champions</span><h2 id="kvk-album-title">Svartalfheim</h2><p data-i18n="gallery.remember" data-original-english="Gathered as one. A moment to remember our KVK1 victory.">Gathered as one. A moment to remember our KVK1 victory.</p></div></div>
         <div class="victory-photo-grid">
           <figure class="victory-photo victory-photo-featured"><a href="assets/kvk1/season-honor.webp" data-victory-photo aria-label="Open season honor record"><img src="assets/kvk1/season-honor.webp" alt="GUL Season Honor: one season win in Svartalfheim, Victory, October 3 2026 UTC" loading="lazy" decoding="async"></a></figure>
           <figure class="victory-photo victory-photo-featured"><a href="assets/kvk1/team-05.webp" data-victory-photo aria-label="Open photo: One guild. One victory."><img src="assets/kvk1/team-05-preview.webp" alt="GUL troops assembled around Svartalfheim in daylight after the KVK1 victory" loading="lazy" decoding="async"></a></figure>
@@ -66,11 +66,11 @@
 </section>
     </main>
     <footer class="site-footer"><span>GUL</span><span>Mediaархив пополняется</span></footer>
-    <script src="languages.js"></script><script src="script.js?v=20261108-music1"></script>
+    <script src="languages.js?v=locale1"></script><script src="page-copy.js?v=locale1"></script><script src="script.js?v=locale1"></script>
   <script src="page-transitions.js?v=5"></script><script src="background-preload.js?v=7" defer></script>
     <script src="guild-clock-top.js?v=20261108-header2" defer></script>
-    <script src="victory-gallery.js?v=1" defer></script>
-  <script src="guild-music.js?v=6"></script>
+    <script src="victory-gallery.js?v=locale1" defer></script>
+  <script src="guild-music.js?v=locale1"></script>
   </body>
 </html>
 

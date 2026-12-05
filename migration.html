@@ -48,7 +48,7 @@
 
       <section class="migration-voyage-grid" aria-label="Migration details">
         <article class="migration-panel migration-requirements">
-          <span class="migration-kicker">Before you sail</span>
+          <span class="migration-kicker" data-i18n="migration.before" data-original-english="Before you sail">Before you sail</span>
           <h2 data-i18n="migration.requirementsTitle">Requirements</h2>
           <ul>
             <li data-i18n="migration.reqPower">Player power minimum: to be announced.</li>
@@ -60,21 +60,21 @@
         </article>
 
         <article class="migration-steps" aria-label="Migration path">
-          <span class="migration-kicker">How it works</span>
-          <h2>From shore to shield wall</h2>
+          <span class="migration-kicker" data-i18n="migration.steps" data-original-english="How it works">How it works</span>
+          <h2 data-i18n="migration.path" data-original-english="From shore to shield wall">From shore to shield wall</h2>
           <div class="migration-step-list">
-            <div><span>01</span><strong>Send your details</strong><p>Give leadership the basics so they can review fast.</p></div>
-            <div><span>02</span><strong>Wait for the call</strong><p>R4 or R5 checks fit, timing, and kingdom needs.</p></div>
-            <div><span>03</span><strong>Sail with GUL</strong><p>If approved, you’ll get the next move clearly.</p></div>
+            <div><span>01</span><strong data-i18n="migration.send" data-original-english="Send your details">Send your details</strong><p data-i18n="migration.sendText" data-original-english="Give leadership the basics so they can review fast.">Give leadership the basics so they can review fast.</p></div>
+            <div><span>02</span><strong data-i18n="migration.wait" data-original-english="Wait for the call">Wait for the call</strong><p data-i18n="migration.waitText" data-original-english="R4 or R5 checks fit, timing, and kingdom needs.">R4 or R5 checks fit, timing, and kingdom needs.</p></div>
+            <div><span>03</span><strong data-i18n="migration.sail" data-original-english="Sail with GUL">Sail with GUL</strong><p data-i18n="migration.sailText" data-original-english="If approved, you’ll get the next move clearly.">If approved, you’ll get the next move clearly.</p></div>
           </div>
         </article>
       </section>
 
       <section class="migration-application-card" aria-labelledby="application-title">
         <div class="application-intro">
-          <span class="migration-kicker">Application</span>
+          <span class="migration-kicker" data-i18n="migration.application" data-original-english="Application">Application</span>
           <h2 id="application-title" data-i18n="migration.formTitle">Send your request</h2>
-          <p>Keep it short, clear, and useful. The faster leadership understands your account, the faster they can answer.</p>
+          <p data-i18n="migration.applicationText" data-original-english="Keep it short, clear, and useful. The faster leadership understands your account, the faster they can answer.">Keep it short, clear, and useful. The faster leadership understands your account, the faster they can answer.</p>
         </div>
         <form id="application" class="form migration-form" data-migration-form action="#" method="post">
           <div class="migration-form-grid">
@@ -87,17 +87,17 @@
             <div class="migration-action-stack">
               <button class="button primary" type="submit" data-i18n="migration.submit">Submit application</button>
             </div>
-            <p class="form-help migration-r5-note"><span class="note-title">Application check</span><span>After sending, a Google confirmation page should open. If nothing appears, contact <a href="kingdom.html" class="r5-leadership-link">R5 leadership</a>.</span></p>
+            <p class="form-help migration-r5-note"><span class="note-title" data-i18n="migration.check" data-original-english="Application check">Application check</span><span><span data-i18n="migration.checkText" data-original-english="After sending, a Google confirmation page should open. If nothing appears, contact">After sending, a Google confirmation page should open. If nothing appears, contact</span> <a href="kingdom.html" class="r5-leadership-link" data-i18n="migration.r5" data-original-english="R5 leadership">R5 leadership</a>.</span></p>
           </div>
           <label hidden aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label><p role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
     <footer class="site-footer"><span>GUL</span><span>Applications reviewed by leadership</span></footer>
-    <script src="languages.js"></script><script src="script.js?v=20261108-music1"></script><script src="migration-config.js"></script><script src="migration-form.js"></script>
+    <script src="languages.js?v=locale1"></script><script src="page-copy.js?v=locale1"></script><script src="script.js?v=locale1"></script><script src="migration-config.js"></script><script src="migration-form.js"></script>
     <script src="page-transitions.js?v=5"></script><script src="background-preload.js?v=7" defer></script>
       <script src="guild-clock-top.js?v=20261108-header2" defer></script>
-  <script src="guild-music.js?v=6"></script>
+  <script src="guild-music.js?v=locale1"></script>
   </body>
 </html>
 

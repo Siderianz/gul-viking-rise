@@ -30,6 +30,14 @@
   };
   const tr=key=>ui[language]?.[key]??ui.en[key]??key;
   const categoryTitle=id=>categoryNames[language]?.[categories.findIndex(c=>c.id===id)]??categories.find(c=>c.id===id)?.title??id;
+  const languageIndex=()=>['ru','vi','tr','fr','id'].indexOf(language);
+  const interfaceText=(key,fallback=key)=>window.GUL_GUIDE_INTERFACE?.[key]?.[languageIndex()]??fallback;
+  function topicTitle(topic){
+    const index=languageIndex();
+    return window.GUL_GUIDE_COPY?.[topic.slug]?.[0]?.[index] ??
+      window.GUL_GUIDE_LABELS?.[topic.title]?.[index-1] ?? topic.title;
+  }
+  const topicIntro=topic=>window.GUL_GUIDE_COPY?.[topic.slug]?.[1]?.[languageIndex()]??topic.intro;
   const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
   const href=slug=>'guide.html?topic='+encodeURIComponent(slug);
   const norm=s=>s.toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
@@ -75,9 +83,9 @@
   }
   function directory(){
     app.replaceChildren();const search=node('input');search.type='search';search.placeholder=tr('search');search.value=directoryQuery;search.id='guide-search';app.append(field(tr('search'),search));
-    const grid=node('div','hub-categories');for(const c of categories){const b=button('',()=>{selectedCategory=c.id;directoryQuery='';directory();const panel=document.getElementById('hub-topics');panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});},'hub-category');b.dataset.category=c.id;b.setAttribute('aria-expanded',String(selectedCategory===c.id));b.setAttribute('aria-controls','hub-topics');b.append(node('strong',null,categoryTitle(c.id)),node('span',null,c.description));const arrow=node('span','category-arrow','›');arrow.setAttribute('aria-hidden','true');b.append(arrow);grid.append(b);}app.append(grid);
+    const grid=node('div','hub-categories');for(const c of categories){const b=button('',()=>{selectedCategory=c.id;directoryQuery='';directory();const panel=document.getElementById('hub-topics');panel.focus({preventScroll:true});panel.scrollIntoView({block:'start'});},'hub-category');b.dataset.category=c.id;b.setAttribute('aria-expanded',String(selectedCategory===c.id));b.setAttribute('aria-controls','hub-topics');b.append(node('strong',null,categoryTitle(c.id)),node('span',null,interfaceText(c.id,c.description)));const arrow=node('span','category-arrow','›');arrow.setAttribute('aria-hidden','true');b.append(arrow);grid.append(b);}app.append(grid);
     const panel=node('section','hub-topics');panel.id='hub-topics';panel.tabIndex=-1;app.append(panel);
-    function topics(){panel.replaceChildren();const q=directoryQuery.trim().toLocaleLowerCase();grid.hidden=!!q;if(!q&&!selectedCategory)return;const found=catalog.filter(t=>q?(t.title+' '+t.intro+' '+t.search).toLocaleLowerCase().includes(q):t.category===selectedCategory);panel.append(node('h2',null,q?tr('search'):categoryTitle(selectedCategory)));const list=node('div','hub-topic-list');for(const t of found){const a=link('',href(t.slug),'hub-topic');a.append(node('strong',null,t.title),node('span',null,t.intro));list.append(a);}panel.append(list);if(!found.length)panel.append(node('p',null,tr('none')),button(tr('clear'),()=>{directoryQuery='';search.value='';topics();search.focus();}));}
+    function topics(){panel.replaceChildren();const q=directoryQuery.trim().toLocaleLowerCase(language);grid.hidden=!!q;if(!q&&!selectedCategory)return;const found=catalog.filter(t=>q?[t.title,t.intro,t.search,topicTitle(t),topicIntro(t)].join(' ').toLocaleLowerCase(language).includes(q):t.category===selectedCategory);panel.append(node('h2',null,q?tr('search'):categoryTitle(selectedCategory)));const list=node('div','hub-topic-list');for(const t of found){const a=link('',href(t.slug),'hub-topic');a.append(node('strong',null,topicTitle(t)),node('span',null,topicIntro(t)));list.append(a);}panel.append(list);if(!found.length)panel.append(node('p',null,tr('none')),button(tr('clear'),()=>{directoryQuery='';search.value='';topics();search.focus();}));}
     search.addEventListener('input',()=>{directoryQuery=search.value;topics();});topics();
     document.querySelectorAll('[data-guide-ui]').forEach(n=>n.textContent=tr(n.dataset.guideUi));
     document.querySelectorAll('[data-guide-hero]').forEach(n=>n.textContent=(hero[language]||hero.en)[n.dataset.guideHero]);
@@ -100,7 +108,7 @@
       input.step=step;
       input.inputMode=step==='1'?'numeric':'decimal';
       input.defaultValue=value;
-      return { input, field:field(label,input) };
+      return { input, field:field(label.split(' · ').map(part=>interfaceText(part)).join(' · '),input) };
     }
     function fields(items){
       const grid=node('div','guide-calculator-fields');
@@ -113,26 +121,26 @@
     }
     form.append(fields(section.items));
     const extra=node('details','guide-disclosure');
-    extra.append(node('summary',null,'Gear and purchases'),fields(section.gear));
+    extra.append(node('summary',null,interfaceText('Gear and purchases')),fields(section.gear));
     form.append(extra);
     const options=node('div','guide-calculator-fields');
     const target=amount('Point target (optional)');
     const multiplier=amount('Points per die','any','10');
     options.append(target.field,multiplier.field);
-    const clear=node('button','guide-button','Clear plan');
+    const clear=node('button','guide-button',interfaceText('Clear plan'));
     clear.type='reset';
     const status=node('div','close-connection-results');
     status.setAttribute('aria-live','polite');
     form.append(options,status,clear);
     const credit=node('p','guide-note');
-    credit.append(document.createTextNode('Estimates use player-reported drop rates. In-game results vary. '),link('View the source observations',section.source));
+    credit.append(document.createTextNode(interfaceText('credit','Estimates use player-reported drop rates. In-game results vary.')+' '),link(interfaceText('View the source observations'),section.source));
     form.append(credit);
     const format=new Intl.NumberFormat(language,{maximumFractionDigits:1});
     function update(){
       const controls=[...inputs.map(entry=>entry.input),target.input,multiplier.input];
       const invalid=controls.filter(input=>!input.validity.valid);
       controls.forEach(input=>input.setAttribute('aria-invalid',String(invalid.includes(input))));
-      if(invalid.length){status.replaceChildren(node('p','guide-error','Enter valid, non-negative amounts. Use whole numbers for item counts.'));return;}
+      if(invalid.length){status.replaceChildren(node('p','guide-error',interfaceText('Enter valid, non-negative amounts. Use whole numbers for item counts.')));return;}
       const totals=[0,0,0];
       for(const {input,rates} of inputs){
         rates.forEach((rate,i)=>{totals[i]+=Number(input.value)*rate;});
@@ -140,7 +148,7 @@
       const pointsPerDie=multiplier.input.value===''?10:Number(multiplier.input.value);
       const [low,expected,high]=totals.map(dice=>dice*pointsPerDie);
       if(![...totals,low,expected,high].every(Number.isFinite)){
-        status.replaceChildren(node('p','guide-error','These amounts are too large to calculate.'));return;
+        status.replaceChildren(node('p','guide-error',interfaceText('These amounts are too large to calculate.')));return;
       }
       const metrics=node('div','guide-stats');
       for(const [label,value] of [
@@ -149,13 +157,16 @@
         ['Estimated point range',format.format(low)+'–'+format.format(high)]
       ]){
         const metric=node('div');
-        metric.append(node('strong',null,value),node('span',null,label));
+        metric.append(node('strong',null,value),node('span',null,interfaceText(label)));
         metrics.append(metric);
       }
       status.replaceChildren(metrics);
       if(target.input.value!==''){
         const shortfall=Number(target.input.value)-expected;
-        status.append(node('p','guide-note',shortfall>0?format.format(Math.ceil(shortfall))+' more points to reach your target.':'Your estimate meets the point target.'));
+        const targetNote=shortfall>0
+          ?interfaceText('shortfall','{n} more points to reach your target.').replace('{n}',format.format(Math.ceil(shortfall)))
+          :interfaceText('Your estimate meets the point target.');
+        status.append(node('p','guide-note',targetNote));
       }
     }
     form.addEventListener('input',update);
@@ -208,9 +219,26 @@
   let active=null;
   function article(t){
     active=t;app.replaceChildren();const crumbs=node('nav','guide-breadcrumbs');crumbs.setAttribute('aria-label','Breadcrumb');crumbs.append(link(tr('all'),'guides.html'),node('span',null,'/'),link(categoryTitle(t.category),'guides.html?category='+t.category));
-    const heading=node('header','guide-article-heading');const h1=node('h1',null,t.title);h1.id='guide-title';heading.append(crumbs,h1,node('p',null,t.intro));app.append(heading);
-    const layout=node('div','guide-reading-layout'),aside=node('aside','guide-outline'),outline=node('nav');outline.setAttribute('aria-label',tr('contents'));aside.append(node('h2',null,tr('contents')));for(const s of t.sections)outline.append(link(s.title,'#'+s.anchor));aside.append(outline,link(tr('back'),'guides.html','guide-back'));const body=node('article','guide-article');body.setAttribute('aria-labelledby','guide-title');t.sections.forEach(s=>body.append(renderSection(s)));layout.append(aside,body);app.append(layout);
-    const related=node('section','guide-related');related.append(node('h2',null,tr('related')));const links=node('div');catalog.filter(c=>c.category===t.category&&c.slug!==t.slug).forEach(c=>links.append(link(c.title,href(c.slug))));if(!links.children.length)links.append(link(tr('all'),'guides.html'));related.append(links);app.append(related,node('p','guide-credit-line',tr('credit')));document.title=t.title+' | GUL';document.querySelector('meta[name="description"]')?.setAttribute('content',t.intro);
+    const title=topicTitle(t),intro=topicIntro(t);
+    const heading=node('header','guide-article-heading');const h1=node('h1',null,title);h1.id='guide-title';heading.append(crumbs,h1,node('p',null,intro));
+    const isConnection=t.slug==='close-connection';
+    const isTalents=t.slug==='talents';
+    const fullyLocalized=isConnection||isTalents;
+    if(language!=='en'&&!fullyLocalized){
+      const notice=window.GUL_PAGE_COPY?.[language]?.['guide.englishBody'];
+      if(notice)heading.append(node('p','guide-note',notice));
+    }
+    app.append(heading);
+    const sections=fullyLocalized?t.sections.map(s=>({
+      ...s,title:interfaceText(s.title),
+      ...(s.anchor==='overview'?{paragraphs:s.paragraphs.map(p=>interfaceText('overview',p))}:{}),
+      ...(isTalents?{
+        paragraphs:s.paragraphs.map(p=>interfaceText(p)),
+        images:s.images.map(im=>({...im,title:interfaceText(im.title),marchSpeedTip:im.marchSpeedTip?interfaceText(im.marchSpeedTip):undefined}))
+      }:{})
+    })):t.sections;
+    const layout=node('div','guide-reading-layout'),aside=node('aside','guide-outline'),outline=node('nav');outline.setAttribute('aria-label',tr('contents'));aside.append(node('h2',null,tr('contents')));for(const s of sections)outline.append(link(s.title,'#'+s.anchor));aside.append(outline,link(tr('back'),'guides.html','guide-back'));const body=node('article','guide-article');body.setAttribute('aria-labelledby','guide-title');if(!fullyLocalized){body.lang='en';outline.lang='en';}sections.forEach(s=>body.append(renderSection(s)));layout.append(aside,body);app.append(layout);
+    const related=node('section','guide-related');related.append(node('h2',null,tr('related')));const links=node('div');catalog.filter(c=>c.category===t.category&&c.slug!==t.slug).forEach(c=>links.append(link(topicTitle(c),href(c.slug))));if(!links.children.length)links.append(link(tr('all'),'guides.html'));related.append(links);app.append(related,node('p','guide-credit-line',tr('credit')));document.title=title+' | GUL';document.querySelector('meta[name="description"]')?.setAttribute('content',intro);
   }
   async function load(){
     app.setAttribute('aria-busy','true');app.replaceChildren(node('p','guide-note',tr('loading')));

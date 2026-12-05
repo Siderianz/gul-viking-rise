@@ -373,16 +373,7 @@ Object.keys(translations).forEach((lang) => {
     "brand.title": "GUL",
     "brand.subtitle": "Together further",
     "home.heroTitle": "GUL",
-    "home.heroText": "Together further",
-    "home.sectionsTitle": "",
-    "home.sectionsIntro": "",
-    "cards.announcementsTitle": "Announcements",
-    "cards.migrationTitle": "Migration",
-    "cards.achievementsTitle": "Achievements",
-    "cards.mediaTitle": "Media",
-    "cards.guidesTitle": "Guides",
-    "cards.kingdomTitle": "Leadership",
-    "cards.contactsTitle": "Socials"
+    "home.heroText": "Together further"
   });
 });
 
@@ -477,13 +468,8 @@ Object.entries(homeWelcomeCopy).forEach(([lang, values]) => {
   translations[lang]["home.welcomeText"] = values[1];
 });
 
-function applyHomeWelcomeCopy() {
-  const line = document.querySelector('.home-welcome-line');
-  if (!line) return;
-  const strong = line.querySelector('strong');
-  const span = line.querySelector('span');
-  if (strong) strong.textContent = t(currentLanguage, 'home.welcomeTitle');
-  if (span) span.textContent = t(currentLanguage, 'home.welcomeText');
+for (const [lang, copy] of Object.entries(window.GUL_PAGE_COPY || {})) {
+  Object.assign(translations[lang], copy);
 }
 
 function applyLanguage(lang) {
@@ -494,8 +480,10 @@ function applyLanguage(lang) {
 
   document.querySelectorAll("[data-i18n]").forEach((node) => {
     const key = node.dataset.i18n;
-    if (dictionary[key]) {
+    if (dictionary[key] && !(safeLang === 'en' && node.hasAttribute('data-original-english'))) {
       node.textContent = dictionary[key];
+    } else if (safeLang === 'en' && node.hasAttribute('data-original-english')) {
+      node.textContent = node.dataset.originalEnglish;
     }
   });
 
@@ -717,9 +705,8 @@ function initScrollSections() {
 
 
 
-// Longship Voyage exact wording pass. Keep language choices, but make the visual copy match concept 4.
-Object.keys(translations).forEach((lang) => {
-  Object.assign(translations[lang], {
+// Preserve the custom English copy without replacing the other dictionaries.
+Object.assign(translations.en, {
     "brand.title": "GUL",
     "brand.subtitle": "Together further",
     "home.heroTitle": "GUL",
@@ -768,7 +755,6 @@ Object.keys(translations).forEach((lang) => {
     "cards.guidesTitle": "Guides",
     "cards.kingdomTitle": "Leadership",
     "cards.contactsTitle": "Socials"
-  });
 });
 // LONGSHIP_EXACT_REAPPLY: refresh visible text after the concept 4 copy override.
 if (typeof applyLanguage === "function" && typeof getLanguage === "function") {

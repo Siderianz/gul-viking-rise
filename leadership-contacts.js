@@ -30,6 +30,17 @@
       const label=document.createElement('strong');label.textContent=link.textContent;
       a.append(icon,label);options.append(a);
     });
+    function localize(){
+      const copy=window.GUL_PAGE_COPY?.[document.documentElement.lang];
+      const message=copy?.['kingdom.message']??'Message';
+      button.textContent=message;
+      button.setAttribute('aria-label',message+' · '+name);
+      back.textContent=copy?.['contact.back']??'← Back';
+      heading.textContent=copy?message:greeting[0];
+      introduction.textContent=copy?.['contact.choose']??greeting[1];
+    }
+    localize();
+    window.addEventListener('guild-language-change',localize);
     panel.append(back,portrait,identity,heading,introduction,options);details.replaceWith(button);card.append(panel);
     const originals=[...card.children].filter(n=>n!==panel);
     function toggle(open){

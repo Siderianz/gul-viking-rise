@@ -17,6 +17,7 @@
   if (host) {
     window.addEventListener('guild-language-selected', host.languageSelected);
     const relay = () => host.gateChanged(window);
+    window.addEventListener('guild-language-change', relay);
     new MutationObserver(relay).observe(document.body, {attributes:true, attributeFilter:['class']});
     followLinks(url => host.navigate(url));
     return;
@@ -56,9 +57,13 @@
   const pageURL = url => url.pathname + url.search;
   const update = () => {
     const body = frame?.contentDocument?.body ?? document.body;
-    button.querySelector('span').textContent = waiting ? 'Loading music…' : playing ? 'Music on' : failed ? 'Retry music' : 'Play music';
+    const lang = body.ownerDocument.documentElement.lang;
+    const copy = window.GUL_PAGE_COPY?.[lang];
+    const state = waiting ? 'loading' : playing ? 'on' : failed ? 'retry' : 'play';
+    const labels = {loading:'Loading music…',on:'Music on',retry:'Retry music',play:'Play music'};
+    button.querySelector('span').textContent = copy?.['music.'+state] ?? labels[state];
     button.setAttribute('aria-pressed', String(requested));
-    button.setAttribute('aria-label', waiting ? 'Cancel music loading' : button.querySelector('span').textContent);
+    button.setAttribute('aria-label', waiting ? (copy?.['music.cancel'] ?? 'Cancel music loading') : button.querySelector('span').textContent);
     button.hidden = body.classList.contains('has-language-gate');
   };
   function save() {
@@ -113,7 +118,9 @@
   }
   function languageSelected() {
     write(sessionStorage, 'gulMusicAllowed', '1');
-    if (read(localStorage, 'gulMusicMuted') !== '1') play();
+    write(localStorage, 'gulMusicMuted', '0');
+    recovered = false;
+    play();
   }
   audio.addEventListener('loadedmetadata', () => {
     const savedPosition = read(sessionStorage, 'gulMusicPosition');
@@ -155,6 +162,7 @@
         !event.target.closest('[data-lang-choice]') && read(localStorage, 'gulMusicMuted') !== '1') play();
   });
   window.addEventListener('guild-language-selected', languageSelected);
+  window.addEventListener('guild-language-change', update);
   window.addEventListener('pagehide', save);
   new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
 
