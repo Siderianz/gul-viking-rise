@@ -24,10 +24,13 @@
 
   const read = (store, key) => { try { return store.getItem(key); } catch { return null; } };
   const write = (store, key, value) => { try { store.setItem(key, value); } catch {} };
-  const audio = new Audio('assets/audio/nordic-ambient.mp3');
+  const audio = new Audio();
+  const fallbackSource = 'assets/audio/nordic-ambient.mp3';
+  const compactSource = 'assets/audio/nordic-ambient.opus';
   audio.loop = true;
   audio.preload = 'none';
-  audio.volume = .25;
+  audio.volume = .65;
+  audio.src = audio.canPlayType('audio/ogg; codecs="opus"') ? compactSource : fallbackSource;
   audio.id = 'guild-background-music';
   audio.hidden = true;
   document.body.append(audio);
@@ -42,43 +45,102 @@
   let pending;
   let playing = false;
   let failed = false;
+  let requested = false;
+  let waiting = false;
+  let recoveryTimer;
+  let recovered = false;
+  let resumeAt;
+  let playAttempt = 0;
   const originalPage = new URL(location.href);
   const pageURL = url => url.pathname + url.search;
   const update = () => {
     const body = frame?.contentDocument?.body ?? document.body;
-    button.querySelector('span').textContent = playing ? 'Music on' : failed ? 'Retry music' : 'Play music';
-    button.setAttribute('aria-pressed', String(playing));
+    button.querySelector('span').textContent = waiting ? 'Loading music…' : playing ? 'Music on' : failed ? 'Retry music' : 'Play music';
+    button.setAttribute('aria-pressed', String(requested));
+    button.setAttribute('aria-label', waiting ? 'Cancel music loading' : button.querySelector('span').textContent);
     button.hidden = body.classList.contains('has-language-gate');
   };
-  const save = () => write(sessionStorage, 'gulMusicPosition', String(audio.currentTime || 0));
+  function save() {
+    if (audio.readyState > 0) write(sessionStorage, 'gulMusicPosition', String(audio.currentTime));
+  }
+
+  function stopRecovery() {
+    clearTimeout(recoveryTimer);
+    recoveryTimer = undefined;
+  }
 
   async function play() {
+    const attempt = ++playAttempt;
+    requested = true;
+    waiting = true;
     failed = false;
+    update();
     try {
       await audio.play();
-    } catch {
-      failed = Boolean(audio.error);
+    } catch (error) {
+      if (attempt !== playAttempt || !requested || error.name === 'AbortError' || audio.error) return;
+      requested = waiting = false;
       update();
     }
+  }
+
+  function recover() {
+    if (!requested) return;
+    stopRecovery();
+    if (recovered) {
+      requested = waiting = playing = false;
+      failed = true;
+      audio.pause();
+      update();
+      return;
+    }
+    recovered = true;
+    resumeAt = audio.readyState > 0 ? audio.currentTime : resumeAt;
+    if (audio.error && audio.src.endsWith('.opus')) audio.src = fallbackSource;
+    else audio.load();
+    play();
+    recoveryTimer = setTimeout(recover, 7000);
+  }
+
+  function buffer() {
+    if (!requested || audio.paused) return;
+    waiting = true;
+    update();
+    if (!recoveryTimer) recoveryTimer = setTimeout(recover, 7000);
   }
   function languageSelected() {
     write(sessionStorage, 'gulMusicAllowed', '1');
     if (read(localStorage, 'gulMusicMuted') !== '1') play();
   }
   audio.addEventListener('loadedmetadata', () => {
-    const position = Number(read(sessionStorage, 'gulMusicPosition'));
+    const savedPosition = read(sessionStorage, 'gulMusicPosition');
+    const position = resumeAt ?? (savedPosition === null ? 5 : Number(savedPosition));
+    resumeAt = undefined;
     if (position > 0 && position < audio.duration) audio.currentTime = position;
-  }, {once:true});
-  audio.addEventListener('playing', () => { playing = true; update(); });
+  });
+  audio.addEventListener('playing', () => {
+    if (!requested) return;
+    stopRecovery();
+    playing = true;
+    waiting = false;
+    update();
+  });
+  audio.addEventListener('waiting', buffer);
+  audio.addEventListener('stalled', () => {
+    if (audio.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) buffer();
+  });
   audio.addEventListener('pause', () => { playing = false; update(); });
-  audio.addEventListener('error', () => { failed = true; playing = false; update(); });
+  audio.addEventListener('error', recover);
   button.addEventListener('click', () => {
-    if (audio.paused) {
+    if (!requested) {
+      recovered = false;
       if (audio.error) audio.load();
       write(localStorage, 'gulMusicMuted', '0');
       write(sessionStorage, 'gulMusicAllowed', '1');
       play();
     } else {
+      requested = waiting = playing = false;
+      stopRecovery();
       write(localStorage, 'gulMusicMuted', '1');
       save();
       audio.pause();
@@ -89,7 +151,7 @@
   new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
 
   function navigate(url, fromHistory = false) {
-    if (!frame && !pending && audio.paused && !fromHistory) return false;
+    if (!frame && !pending && !requested && !fromHistory) return false;
     pending?.remove();
     if (pageURL(url) === pageURL(originalPage)) {
       const previous = frame;
