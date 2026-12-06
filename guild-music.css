@@ -28,14 +28,24 @@ html.guild-music-shell .guild-music-toggle { z-index:10001; }
 .guild-page-frame[hidden] { display:none !important; }
 
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition { background: #100d0b; }
   ::view-transition-old(root),
   ::view-transition-new(root) {
-    animation-duration: 240ms;
-    animation-timing-function: cubic-bezier(.77, 0, .175, 1);
+    animation-duration: 330ms;
+    animation-timing-function: cubic-bezier(.23, 1, .32, 1);
+    animation-fill-mode: both;
     mix-blend-mode: normal;
   }
   ::view-transition-old(root) { animation-name: gul-page-slide-out; }
-  ::view-transition-new(root) { animation-name: gul-page-slide-in; }
+  ::view-transition-new(root) {
+    animation-name: gul-page-slide-in;
+    animation-delay: 30ms;
+  }
 }
-@keyframes gul-page-slide-out { to { transform: translateX(-100%); } }
-@keyframes gul-page-slide-in { from { transform: translateX(100%); } }
+@keyframes gul-page-slide-out {
+  to { transform: translateX(-32%) scale(.94); opacity: .45; }
+}
+@keyframes gul-page-slide-in {
+  from { transform: translateX(100%) scale(1.02); opacity: .78; }
+  to { transform: translateX(0) scale(1); opacity: 1; }
+}

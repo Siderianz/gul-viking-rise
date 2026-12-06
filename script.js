@@ -415,6 +415,7 @@ function renderSharedLayout() {
     footer.innerHTML = `
       <span data-i18n="brand.title">Гильдия Viking Rise</span>
       <span data-i18n="${page.id}.footer">${t("ru", `${page.id}.footer`)}</span>
+      <span class="site-credit" data-i18n="footer.creators" data-original-english="Forged for GUL · STØRRI &amp; The Emperor">Forged for GUL · STØRRI &amp; The Emperor</span>
     `;
   }
 }

@@ -61,11 +61,11 @@ body .site-header .brand > span {
 body .site-header .brand small.brand-full-name {
   display:block !important;
   color:#c8ad78 !important;
-  font-family:"Segoe UI",Arial,sans-serif !important;
+  font-family:Georgia,serif !important;
   font-size:9px !important;
   font-weight:500 !important;
   line-height:1.4 !important;
-  letter-spacing:.12em !important;
+  letter-spacing:.1em !important;
   text-transform:uppercase !important;
   white-space:nowrap !important;
 }
@@ -107,8 +107,40 @@ body:not(.language-gate) .site-header .brand.brand strong {
   font-weight:700 !important;
 }
 body:not(.language-gate) .site-header .brand.brand::before {
+  left:0 !important;
   top:50% !important;
   bottom:auto !important;
+  width:2px !important;
   height:48px !important;
   transform:translateY(-50%) !important;
+  background:linear-gradient(180deg,transparent,#8f5729 12%,#efd08a 48%,#85451e 86%,transparent) !important;
+  box-shadow:0 0 16px rgba(224,169,84,.25) !important;
+}
+
+body:not(.language-gate) .site-header.site-header .brand.brand strong {
+  width:max-content !important;
+  background:linear-gradient(180deg,#fff0bf 0%,#c89149 31%,#fff3c8 48%,#8b5527 72%,#d2a05b 100%) !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  text-shadow:0 1px 0 rgba(255,255,255,.13),0 7px 20px rgba(0,0,0,.5),0 0 16px rgba(206,142,60,.12) !important;
+  filter:drop-shadow(0 1px 0 rgba(35,18,5,.75));
+}
+body .site-header .brand strong::first-letter {
+  letter-spacing:.04em;
+}
+
+@media (max-width:600px) {
+  body:not(.language-gate) .site-header.site-header .brand.brand strong {
+    font-size:31px !important;
+  }
+}
+
+body .site-footer {
+  flex-wrap:wrap;
+}
+body .site-footer .site-credit {
+  flex:0 0 100%;
+  text-align:center;
+  color:#c8ad78;
+  font-size:.82em;
 }

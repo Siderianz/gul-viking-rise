@@ -1,5 +1,6 @@
 // Russian, Vietnamese, Turkish, French, and Indonesian, in that order.
 const pageCopyRows = {
+  'footer.creators': ['Выковано для GUL · STØRRI и The Emperor','Rèn nên vì GUL · STØRRI và The Emperor','GUL için dövüldü · STØRRI ve The Emperor','Forgé pour GUL · STØRRI et The Emperor','Ditempa untuk GUL · STØRRI dan The Emperor'],
   'home.enter': ['Войти в зал','Vào đại sảnh','Salona gir','Entrer dans la halle','Masuk ke aula'],
   'kingdom.hall': ['Зал командования','Sảnh chỉ huy','Komuta Salonu','Halle du commandement','Aula Komando'],
   'kingdom.king': ['Король державы','Vua của vương quốc','Diyarın Kralı','Roi du royaume','Raja Negeri'],
