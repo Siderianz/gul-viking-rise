@@ -45,6 +45,7 @@
 
   let frame;
   let pending;
+  let cancelPending;
   let playing = false;
   let failed = false;
   let requested = false;
@@ -177,6 +178,7 @@
       if (window.GULPageMotion) window.GULPageMotion.swap(commit, slide);
       else commit();
     }
+    cancelPending?.();
     pending?.remove();
     pending = undefined;
     if (pageURL(url) === pageURL(originalPage)) {
@@ -197,24 +199,41 @@
     next.hidden = true;
     next.src = url.href;
     pending = next;
-    let timeout;
+    let readyObserver;
+    const timeout = setTimeout(() => {
+      if (pending !== next) return;
+      cancelPending?.();
+      location.assign(url.href);
+    }, 8000);
+    cancelPending = () => {
+      clearTimeout(timeout);
+      readyObserver?.disconnect();
+      cancelPending = undefined;
+    };
     next.addEventListener('load', () => {
       if (pending !== next || !next.contentDocument?.querySelector('main')) return;
-      clearTimeout(timeout);
-      swap(() => {
-        const previous = frame;
-        frame = next;
-        pending = undefined;
-        next.hidden = false;
-        document.documentElement.classList.add('guild-music-shell');
-        previous?.remove();
-        if (!fromHistory) history.pushState(null, '', url.href);
-        document.title = next.contentDocument.title;
-        if (url.hash) next.contentDocument.getElementById(url.hash.slice(1))?.scrollIntoView();
-        update();
-      });
+      const guide = next.contentDocument.querySelector('#guide-app');
+      const reveal = () => {
+        if (pending !== next || guide?.getAttribute('aria-busy') === 'true') return;
+        cancelPending?.();
+        swap(() => {
+          const previous = frame;
+          frame = next;
+          pending = undefined;
+          next.hidden = false;
+          document.documentElement.classList.add('guild-music-shell');
+          previous?.remove();
+          if (!fromHistory) history.pushState(null, '', url.href);
+          document.title = next.contentDocument.title;
+          if (url.hash) next.contentDocument.getElementById(url.hash.slice(1))?.scrollIntoView();
+          update();
+        });
+      };
+      if (guide?.getAttribute('aria-busy') === 'true') {
+        readyObserver = new MutationObserver(reveal);
+        readyObserver.observe(guide, {attributes:true, attributeFilter:['aria-busy']});
+      } else reveal();
     }, {once:true});
-    timeout = setTimeout(() => { if (pending === next) location.assign(url.href); }, 8000);
     document.body.append(next);
     return true;
   }
