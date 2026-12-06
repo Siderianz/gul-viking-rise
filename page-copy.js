@@ -1,6 +1,6 @@
 // Russian, Vietnamese, Turkish, French, and Indonesian, in that order.
 const pageCopyRows = {
-  'footer.creators': ['The Emperor придумал драккар. STØRRI дала ему веб-адрес.','The Emperor nghĩ ra một con thuyền Viking. STØRRI cấp cho nó một địa chỉ web.','The Emperor bir Viking gemisi hayal etti. STØRRI ona bir web adresi verdi.','The Emperor a imaginé un drakkar. STØRRI lui a donné une adresse web.','The Emperor membayangkan sebuah kapal Viking. STØRRI memberinya alamat web.'],
+  'footer.creators': ['The Emperor мечтал о пиршественном зале. STØRRI возвела его под крышу.','The Emperor mơ về một đại sảnh rượu mật. STØRRI dựng từng xà mái.','The Emperor bir bal şarabı salonu hayal etti. STØRRI kirişleri dikti.','The Emperor rêvait d’une halle à hydromel. STØRRI en a dressé la charpente.','The Emperor memimpikan aula perjamuan Viking. STØRRI mendirikan rangka atapnya.'],
   'home.enter': ['Войти в зал','Vào đại sảnh','Salona gir','Entrer dans la halle','Masuk ke aula'],
   'kingdom.hall': ['Зал командования','Sảnh chỉ huy','Komuta Salonu','Halle du commandement','Aula Komando'],
   'kingdom.king': ['Король державы','Vua của vương quốc','Diyarın Kralı','Roi du royaume','Raja Negeri'],

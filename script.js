@@ -415,7 +415,7 @@ function renderSharedLayout() {
     footer.innerHTML = `
       <span data-i18n="brand.title">Гильдия Viking Rise</span>
       <span data-i18n="${page.id}.footer">${t("ru", `${page.id}.footer`)}</span>
-      <span class="site-credit" data-i18n="footer.creators" data-original-english="The Emperor dreamed up a longship. STØRRI gave it a URL.">The Emperor dreamed up a longship. STØRRI gave it a URL.</span>
+      <span class="site-credit" data-i18n="footer.creators" data-original-english="The Emperor dreamed of a mead hall. STØRRI raised the rafters.">The Emperor dreamed of a mead hall. STØRRI raised the rafters.</span>
     `;
   }
 }

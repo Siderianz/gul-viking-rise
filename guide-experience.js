@@ -2,6 +2,19 @@
   'use strict';
   const app=document.getElementById('guide-app');if(!app)return;
   let language=localStorage.getItem('guildLanguage')||'en', catalog=[], skills=[], selectedCategory=null, directoryQuery='';
+  let guideCopy={};
+  const guideCopyRequests=new Map();
+  const localize=value=>typeof value==='string'&&Object.hasOwn(guideCopy,value)?guideCopy[value]:value;
+  async function loadGuideCopy(lang){
+    if(lang==='en')return {};
+    if(!guideCopyRequests.has(lang)){
+      const request=fetch('guide-locales/'+encodeURIComponent(lang)+'.json?v=1')
+        .then(response=>{if(!response.ok)throw Error('Guide translations unavailable');return response.json();})
+        .catch(error=>{guideCopyRequests.delete(lang);throw error;});
+      guideCopyRequests.set(lang,request);
+    }
+    return guideCopyRequests.get(lang);
+  }
   const savedInventory=[];
   const categories=[
     {id:'combat',title:'Combat & Builds',description:'Battle tactics, defense, and seasonal armies.'},
@@ -28,7 +41,7 @@
     fr:{eyebrow:'Salle de stratégie',title:'La victoire se prépare à la table de guerre',intro:'Compositions de commandants, tactiques et outils pour préparer votre prochaine marche.'},
     id:{eyebrow:'Ruang Strategi',title:'Kemenangan Dimulai di Meja Perang',intro:'Susunan komandan, taktik pertempuran, dan alat untuk menyiapkan perjalanan berikutnya.'}
   };
-  const tr=key=>ui[language]?.[key]??ui.en[key]??key;
+  const tr=key=>ui[language]?.[key]??localize(ui.en[key]??key);
   const categoryTitle=id=>categoryNames[language]?.[categories.findIndex(c=>c.id===id)]??categories.find(c=>c.id===id)?.title??id;
   const languageIndex=()=>['ru','vi','tr','fr','id'].indexOf(language);
   const interfaceText=(key,fallback=key)=>window.GUL_GUIDE_INTERFACE?.[key]?.[languageIndex()]??fallback;
@@ -38,7 +51,7 @@
       window.GUL_GUIDE_LABELS?.[topic.title]?.[index-1] ?? topic.title;
   }
   const topicIntro=topic=>window.GUL_GUIDE_COPY?.[topic.slug]?.[1]?.[languageIndex()]??topic.intro;
-  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
+  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=localize(text);return n;};
   const href=slug=>'guide.html?topic='+encodeURIComponent(slug);
   const norm=s=>s.toLocaleLowerCase().replace(/[^a-z0-9]/g,'');
   const number=value=>value===null||value===undefined?tr('notListed'):typeof value==='number'?value.toLocaleString(language,{maximumFractionDigits:2}):String(value);
@@ -65,13 +78,13 @@
     return frame;
   }
   function displayImage(im,trigger){
-    if(!im.src)return;const dialog=node('dialog','guide-image-viewer');dialog.setAttribute('aria-label',im.title);const heading=node('header');heading.append(node('strong',null,im.title),button(tr('close'),()=>dialog.close()));const img=node('img');img.src=im.src;img.alt=im.title;const full=link(tr('open'),im.src);full.target='_blank';full.rel='noopener';dialog.append(heading,im.talentTree?talentTreeFrame(img,im.marchSpeedTip):img);dialog.append(full);document.body.append(dialog);dialog.addEventListener('close',()=>{dialog.remove();trigger?.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
+    if(!im.src)return;const dialog=node('dialog','guide-image-viewer');dialog.setAttribute('aria-label',localize(im.title));const heading=node('header');heading.append(node('strong',null,im.title),button(tr('close'),()=>dialog.close()));const img=node('img');img.src=im.src;img.alt=localize(im.title);const full=link(tr('open'),im.src);full.target='_blank';full.rel='noopener';dialog.append(heading,im.talentTree?talentTreeFrame(img,im.marchSpeedTip):img);dialog.append(full);document.body.append(dialog);dialog.addEventListener('close',()=>{dialog.remove();trigger?.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});dialog.showModal();
   }
   function gallery(images,library=false){
     const grid=node('div',library?'guide-gallery skill-gallery':'guide-gallery');
     for(const im of images){const figure=node('figure','guide-image-card');if(im.key)figure.id='skill-'+im.key;
-      if(im.stats){figure.classList.add('gear-stat-card');figure.append(node('figcaption',null,im.title),node('p','gear-meta',[im.troop,im.grade,im.slot,'Level '+im.level].join(' · ')));const stats=node('dl');for(const [name,value] of im.stats)stats.append(node('dt',null,name),node('dd',null,number(value)+'%'));figure.append(stats,button(tr('open'),e=>displayImage(im,e.currentTarget)));grid.append(figure);continue;}
-      if(im.src){const a=link('',im.src,'guide-image-link');a.setAttribute('aria-label',tr('open')+': '+im.title);const img=node('img');img.src=im.src;img.alt=im.title;img.loading='lazy';img.decoding='async';img.width=640;img.height=320;a.append(im.talentTree?talentTreeFrame(img,im.marchSpeedTip):img);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();displayImage(im,a);});figure.append(a);}
+      if(im.stats){figure.classList.add('gear-stat-card');figure.append(node('figcaption',null,im.title),node('p','gear-meta',[...[im.troop,im.grade,im.slot].map(localize),localize('Level {level}').replace('{level}',number(im.level))].join(' · ')));const stats=node('dl');for(const [name,value] of im.stats)stats.append(node('dt',null,name),node('dd',null,number(value)+'%'));figure.append(stats,button(tr('open'),e=>displayImage(im,e.currentTarget)));grid.append(figure);continue;}
+      if(im.src){const a=link('',im.src,'guide-image-link');a.setAttribute('aria-label',tr('open')+': '+localize(im.title));const img=node('img');img.src=im.src;img.alt=localize(im.title);img.loading='lazy';img.decoding='async';img.width=640;img.height=320;a.append(im.talentTree?talentTreeFrame(img,im.marchSpeedTip):img);a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();displayImage(im,a);});figure.append(a);}
       const caption=node('figcaption',null,im.title);if(im.talentTree)figure.classList.add('talent-tree-card');figure.append(caption);if(!im.src)figure.append(node('p','guide-note',tr('noImage')));grid.append(figure);
     }return grid;
   }
@@ -93,9 +106,9 @@
   function calculator(section){
     const box=node('div','guide-calculator');box.append(node('p','guide-note','Example values are prefilled. Enter your resources in billions and speedups in days. Each result uses the same inventory independently.'));
     const labels=['Food','Wood','Stone','Gold','Healing speedups','Training speedups'],inputs=[],fields=node('div','guide-calculator-fields');
-    labels.forEach((name,i)=>{const input=node('input');input.type='number';input.min='0';input.step='any';input.required=true;input.inputMode='decimal';input.value=savedInventory[i]??section.defaults[i];input.id='inventory-'+i;inputs.push(input);fields.append(field(name+(i<4?' (billion)':' (days)'),input));input.addEventListener('input',()=>{savedInventory[i]=input.value;update();});});
+    labels.forEach((name,i)=>{const input=node('input');input.type='number';input.min='0';input.step='any';input.required=true;input.inputMode='decimal';input.value=savedInventory[i]??section.defaults[i];input.id='inventory-'+i;inputs.push(input);fields.append(field(localize(i<4?'{label} (billion)':'{label} (days)').replace('{label}',localize(name)),input));input.addEventListener('input',()=>{savedInventory[i]=input.value;update();});});
     const error=node('p','guide-error');error.setAttribute('role','status');const outputs=node('div','guide-calculator-results');outputs.setAttribute('aria-live','polite');box.append(fields,error,outputs);
-    function update(){outputs.replaceChildren();const values=inputs.map(n=>n.value.trim()===''?NaN:Number(n.value));inputs.forEach((n,i)=>n.setAttribute('aria-invalid',String(!Number.isFinite(values[i])||values[i]<0)));if(!values.every(n=>Number.isFinite(n)&&n>=0)){error.textContent='Enter a number of zero or more in every field.';return;}error.textContent='';section.rates.forEach((rate,i)=>{const r=window.GULGuideCalculator.calculate(values.slice(0,4),values[i===2?5:4],rate.costs,rate.batch,rate.minutes);if(!r){error.textContent='The entered amounts are too large. Try smaller values.';return;}const card=node('div','guide-calculator-result');card.append(node('h3',null,rate.title),node('strong',null,number(r.troops)),node('span',null,'whole troops'),node('p',null,'Limited by '+r.bottlenecks.map(b=>labels[b===4?(i===2?5:4):b]).join(', ')));const dl=node('dl');r.spent.forEach((v,j)=>dl.append(node('dt',null,labels[j]),node('dd',null,number(v))));dl.append(node('dt',null,'Speedup days'),node('dd',null,number(r.days)));if(i===2)dl.append(node('dt',null,'Might increase'),node('dd',null,number(r.troops*13)));card.append(dl);outputs.append(card);});}
+    function update(){outputs.replaceChildren();const values=inputs.map(n=>n.value.trim()===''?NaN:Number(n.value));inputs.forEach((n,i)=>n.setAttribute('aria-invalid',String(!Number.isFinite(values[i])||values[i]<0)));if(!values.every(n=>Number.isFinite(n)&&n>=0)){error.textContent='Enter a number of zero or more in every field.';return;}error.textContent='';section.rates.forEach((rate,i)=>{const r=window.GULGuideCalculator.calculate(values.slice(0,4),values[i===2?5:4],rate.costs,rate.batch,rate.minutes);if(!r){error.textContent='The entered amounts are too large. Try smaller values.';return;}const card=node('div','guide-calculator-result');card.append(node('h3',null,rate.title),node('strong',null,number(r.troops)),node('span',null,'whole troops'),node('p',null,localize('Limited by')+' '+r.bottlenecks.map(b=>localize(labels[b===4?(i===2?5:4):b])).join(', ')));const dl=node('dl');r.spent.forEach((v,j)=>dl.append(node('dt',null,labels[j]),node('dd',null,number(v))));dl.append(node('dt',null,'Speedup days'),node('dd',null,number(r.days)));if(i===2)dl.append(node('dt',null,'Might increase'),node('dd',null,number(r.troops*13)));card.append(dl);outputs.append(card);});}
     update();return box;
   }
   function closeConnectionCalculator(section){
@@ -185,12 +198,12 @@
     const box=node('section','guide-section');box.id=section.anchor;box.append(node('h2',null,section.title));
     if(section.type==='prose'){
       for(const p of section.paragraphs)box.append(node('p',null,p));
-      if(section.items.length){const list=node(section.ordered?'ol':'ul','guide-points');for(const item of section.items){const li=node('li');if(typeof item==='string')li.textContent=item;else li.append(node('strong',null,item.title+': '),document.createTextNode(item.body));list.append(li);}box.append(list);}
+      if(section.items.length){const list=node(section.ordered?'ol':'ul','guide-points');for(const item of section.items){const li=node('li');if(typeof item==='string')li.textContent=localize(item);else li.append(node('strong',null,localize(item.title)+': '),document.createTextNode(localize(item.body)));list.append(li);}box.append(list);}
       if(section.images.length)box.append(gallery(section.images));
     } else if(section.type==='table'){box.append(dataTable(section.headers,section.rows));if(section.note)box.append(node('p','guide-note',section.note));
     } else if(section.type==='gallery')box.append(gallery(section.images));
     else if(section.type==='library'){
-      const input=node('input');input.type='search';input.placeholder=tr('filter');input.id='skill-search';box.append(field(tr('filter'),input));const result=node('div');box.append(result);function show(){const found=section.images.filter(im=>im.title.toLocaleLowerCase().includes(input.value.toLocaleLowerCase()));result.replaceChildren(found.length?gallery(found,true):node('p',null,tr('none')));}input.addEventListener('input',show);show();
+      const input=node('input');input.type='search';input.placeholder=tr('filter');input.id='skill-search';box.append(field(tr('filter'),input));const result=node('div');box.append(result);function show(){const query=input.value.toLocaleLowerCase(language);const found=section.images.filter(im=>[im.title,localize(im.title)].some(title=>title.toLocaleLowerCase(language).includes(query)));result.replaceChildren(found.length?gallery(found,true):node('p',null,tr('none')));}input.addEventListener('input',show);show();
     } else if(section.type==='forge'){
       const steps=node('div','forge-path');section.steps.forEach((step,i)=>{const article=node('article','forge-step');article.append(node('span','forge-order',String(i+1)),node('h3',null,step.title),node('p',null,step.body),gallery(step.images));steps.append(article);});box.append(steps);
     } else if(section.type==='equipment'){
@@ -202,7 +215,7 @@
     } else if(section.type==='research'){
       const result=node('div');const picker=select(section.technologies.map((s,i)=>({value:String(i),label:s.name})),show);picker.id='research-technology';box.append(field(tr('technology'),picker),node('p','guide-note',section.note),result);function show(){const s=section.technologies[Number(picker.value)];result.replaceChildren(dataTable([tr('level'),tr('time'),tr('resources')],s.levels.map(l=>[l.level,l.time,l.resources])));}show();
     } else if(section.type==='event'){
-      if(section.paragraph)box.append(node('p',null,section.paragraph));if(section.average!==undefined)box.append(node('p','guide-note','Recorded average per ten spins: '+number(section.average)+' points.'));
+      if(section.paragraph)box.append(node('p',null,section.paragraph));if(section.average!==undefined)box.append(node('p','guide-note',localize('Recorded average per ten spins: {score} points.').replace('{score}',number(section.average))));
       const result=node('div','guide-stats');const picker=select(section.options.map((o,i)=>({value:String(i),label:number(o.score)})),show);box.append(field(section.event==='toy'?'Average points per 10 spins':'Average points per 25 spins',picker),result);function show(){const o=section.options[Number(picker.value)];result.replaceChildren();for(const [name,value] of o.stats){const stat=node('div');stat.append(node('strong',null,number(value)),node('span',null,name));result.append(stat);}}show();
       if(section.samples){const details=node('details','guide-disclosure');details.append(node('summary',null,'Recorded ten-spin scores'),node('p','spin-samples',section.samples.map(number).join(', ')));box.append(details);}
     } else if(section.type==='builds'){
@@ -218,16 +231,12 @@
   }
   let active=null;
   function article(t){
-    active=t;app.replaceChildren();const crumbs=node('nav','guide-breadcrumbs');crumbs.setAttribute('aria-label','Breadcrumb');crumbs.append(link(tr('all'),'guides.html'),node('span',null,'/'),link(categoryTitle(t.category),'guides.html?category='+t.category));
+    active=t;app.replaceChildren();const crumbs=node('nav','guide-breadcrumbs');crumbs.setAttribute('aria-label',localize('Breadcrumb'));crumbs.append(link(tr('all'),'guides.html'),node('span',null,'/'),link(categoryTitle(t.category),'guides.html?category='+t.category));
     const title=topicTitle(t),intro=topicIntro(t);
     const heading=node('header','guide-article-heading');const h1=node('h1',null,title);h1.id='guide-title';heading.append(crumbs,h1,node('p',null,intro));
     const isConnection=t.slug==='close-connection';
     const isTalents=t.slug==='talents';
     const fullyLocalized=isConnection||isTalents;
-    if(language!=='en'&&!fullyLocalized){
-      const notice=window.GUL_PAGE_COPY?.[language]?.['guide.englishBody'];
-      if(notice)heading.append(node('p','guide-note',notice));
-    }
     app.append(heading);
     const sections=fullyLocalized?t.sections.map(s=>({
       ...s,title:interfaceText(s.title),
@@ -237,13 +246,18 @@
         images:s.images.map(im=>({...im,title:interfaceText(im.title),marchSpeedTip:im.marchSpeedTip?interfaceText(im.marchSpeedTip):undefined}))
       }:{})
     })):t.sections;
-    const layout=node('div','guide-reading-layout'),aside=node('aside','guide-outline'),outline=node('nav');outline.setAttribute('aria-label',tr('contents'));aside.append(node('h2',null,tr('contents')));for(const s of sections)outline.append(link(s.title,'#'+s.anchor));aside.append(outline,link(tr('back'),'guides.html','guide-back'));const body=node('article','guide-article');body.setAttribute('aria-labelledby','guide-title');if(!fullyLocalized){body.lang='en';outline.lang='en';}sections.forEach(s=>body.append(renderSection(s)));layout.append(aside,body);app.append(layout);
+    const layout=node('div','guide-reading-layout'),aside=node('aside','guide-outline'),outline=node('nav');outline.setAttribute('aria-label',tr('contents'));aside.append(node('h2',null,tr('contents')));for(const s of sections)outline.append(link(s.title,'#'+s.anchor));aside.append(outline,link(tr('back'),'guides.html','guide-back'));const body=node('article','guide-article');body.setAttribute('aria-labelledby','guide-title');sections.forEach(s=>body.append(renderSection(s)));layout.append(aside,body);app.append(layout);
     const related=node('section','guide-related');related.append(node('h2',null,tr('related')));const links=node('div');catalog.filter(c=>c.category===t.category&&c.slug!==t.slug).forEach(c=>links.append(link(topicTitle(c),href(c.slug))));if(!links.children.length)links.append(link(tr('all'),'guides.html'));related.append(links);app.append(related,node('p','guide-credit-line',tr('credit')));document.title=title+' | GUL';document.querySelector('meta[name="description"]')?.setAttribute('content',intro);
   }
   async function load(){
     app.setAttribute('aria-busy','true');app.replaceChildren(node('p','guide-note',tr('loading')));
     try{
       const responses=await Promise.all([fetch('guide-content/catalog.json'),fetch('guide-content/skill-index.json')]);if(responses.some(r=>!r.ok))throw Error('Guide data unavailable');[catalog,skills]=await Promise.all(responses.map(r=>r.json()));
+      let loadingLanguage;
+      do {
+        loadingLanguage=language;
+        guideCopy=await loadGuideCopy(loadingLanguage);
+      } while(loadingLanguage!==language);
       if(app.dataset.guideView==='directory'){
         const legacy=new URLSearchParams(location.hash.slice(1)).get('guide');const match=catalog.find(t=>t.id===legacy);if(match){location.replace(href(match.slug));return;}
         selectedCategory=new URLSearchParams(location.search).get('category');directory();
@@ -254,6 +268,19 @@
     }catch(e){app.replaceChildren(node('p','guide-error',tr('error')),button(tr('retry'),load));}
     finally{app.setAttribute('aria-busy','false');}
   }
-  window.addEventListener('guild-language-change',e=>{language=e.detail.lang;if(catalog.length){if(active)article(active);else directory();}});
+  window.addEventListener('guild-language-change',async e=>{
+    const requested=e.detail.lang;
+    language=requested;
+    if(!catalog.length)return;
+    try{
+      const copy=await loadGuideCopy(requested);
+      if(language!==requested)return;
+      guideCopy=copy;
+      if(active)article(active);
+      else if(app.dataset.guideView==='directory')directory();
+    }catch{
+      if(language===requested)app.replaceChildren(node('p','guide-error',ui[language]?.error??ui.en.error),button(tr('retry'),load));
+    }
+  });
   load();
 })();
