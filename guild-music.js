@@ -172,10 +172,11 @@
   function navigate(url, fromHistory = false, slide = false) {
     if (!frame && !pending && !requested && !fromHistory &&
         !(slide && window.GULPageMotion?.enabled())) return false;
+    const from = new URL(location.href);
     const change = ++navigation;
     function swap(update) {
       const commit = () => { if (change === navigation) update(); };
-      if (window.GULPageMotion) window.GULPageMotion.swap(commit, slide);
+      if (window.GULPageMotion) window.GULPageMotion.swap(commit, slide, from, url);
       else commit();
     }
     cancelPending?.();
