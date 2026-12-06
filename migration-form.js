@@ -2,12 +2,12 @@
   const form=document.querySelector('[data-migration-form]'); if(!form) return;
   const status=form.querySelector('[role="status"]');
   const messages={
-    en:'Applications are unavailable here right now. Open Discord below and contact leadership.',
-    ru:'Приём заявок сейчас недоступен. Откройте Discord ниже и свяжитесь с лидерами.',
-    vi:'Hiện chưa thể gửi đơn ở đây. Mở Discord bên dưới để liên hệ lãnh đạo.',
-    tr:'Başvurular şu anda burada kullanılamıyor. Aşağıdan Discord’u açıp yönetime ulaşın.',
-    fr:'Les candidatures sont indisponibles ici pour le moment. Ouvrez Discord ci-dessous et contactez les dirigeants.',
-    id:'Pendaftaran di sini belum tersedia. Buka Discord di bawah dan hubungi pemimpin.'
+    en:'Applications are unavailable here right now. Contact guild leadership from the Leadership page.',
+    ru:'Приём заявок сейчас недоступен. Свяжитесь с руководством на странице «Руководство».',
+    vi:'Hiện chưa thể gửi đơn ở đây. Hãy liên hệ ban lãnh đạo qua trang Ban lãnh đạo.',
+    tr:'Başvurular şu anda burada kullanılamıyor. Liderlik sayfasından lonca yönetimine ulaşın.',
+    fr:'Les candidatures sont indisponibles ici pour le moment. Contactez la direction depuis la page Direction.',
+    id:'Pendaftaran di sini belum tersedia. Hubungi pimpinan guild melalui halaman Kepemimpinan.'
   };
   form.addEventListener('submit',event=>{
     const endpoint=window.GUL_MIGRATION_ENDPOINT || '';

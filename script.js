@@ -28,8 +28,7 @@ const translations = {
     "announcements.reminders": "Напоминания",
     "announcements.updates": "Новости гильдии",
     "announcements.waitTitle": "Следующий призыв прозвучит здесь.",
-    "announcements.waitText": "Новые объявления скоро появятся. Пока загляни в Discord гильдии, чтобы оставаться на связи.",
-    "announcements.discord": "Открыть Discord",
+    "announcements.waitText": "Новые объявления скоро появятся здесь.",
     "announcements.footer": "События и вести GUL",
     "intro.tagline": "Здесь рождаются легенды.",
     "intro.languageQuestion": "На каком языке прозвучит твоя сага?",
@@ -61,7 +60,7 @@ const translations = {
     "meta.kingdomTitle": "Структура королевства | Гильдия Viking Rise",
     "meta.kingdomDescription": "Состав руководства гильдии Viking Rise: лидер R5 и офицеры R4.",
     "meta.contactsTitle": "Socials | Гильдия Viking Rise",
-    "meta.contactsDescription": "Контакты, ссылки, Discord, лидеры и полезные ресурсы гильдии Viking Rise.",
+    "meta.contactsDescription": "Контакты руководства и новости гильдии GUL.",
     "home.eyebrow": "GUL • Viking Rise",
     "home.heroTitle": "Пусть вороны несут наше имя.",
     "home.heroText": "От фьордов до передовой. GUL сражается вместе, держит рубеж и оставляет свой след.",
@@ -96,7 +95,7 @@ const translations = {
     "migration.requirementsTitle": "Прежде чем поднять паруса",
     "migration.reqPower": "Требования к силе: уточни актуальный порог у R4.",
     "migration.reqActivity": "Будь рядом с гильдией в событиях и войнах королевства.",
-    "migration.reqContact": "Оставайся на связи через Discord или основной канал гильдии.",
+    "migration.reqContact": "Будьте на связи с руководством гильдии.",
     "migration.reqRecord": "Приходи с чистой репутацией: без предательств, травли и намеренного вреда в прежнем королевстве.",
     "migration.formTitle": "Займи место в наших рядах",
     "migration.nickname": "Игровой ник",
@@ -163,9 +162,6 @@ const translations = {
     "contacts.eyebrow": "Связь с GUL",
     "contacts.title": "Отправь ворона",
     "contacts.intro": "Найди свою команду, свяжись с лидером или подготовься к следующему походу.",
-    "contacts.discordTitle": "Наш общий зал",
-    "contacts.discordText": "Присоединяйся к GUL в Discord — общайся с командой и оставайся на связи.",
-    "contacts.discordLink": "Войти в Discord",
     "contacts.leadersTitle": "Напиши лидеру",
     "contacts.leadersText": "По вопросам миграции, союзов и гильдии напиши The Punisher в Telegram.",
     "contacts.leadersLink": "Открыть Telegram",
@@ -193,7 +189,6 @@ const translations = {
     "announcements.updates": "Updates",
     "announcements.waitTitle": "No new orders yet.",
     "announcements.waitText": "When something matters, it will land here first.",
-    "announcements.discord": "Open Discord",
     "announcements.footer": "Events and news from GUL",
     "intro.tagline": "Every legend begins here.",
     "intro.languageQuestion": "In which tongue shall your saga be told?",
@@ -225,7 +220,7 @@ const translations = {
     "meta.kingdomTitle": "Leadership | Viking Rise Guild",
     "meta.kingdomDescription": "Viking Rise guild leadership roster: R5 leader and R4 officers.",
     "meta.contactsTitle": "Contacts and links | Viking Rise Guild",
-    "meta.contactsDescription": "Contacts, links, Discord, leaders, and useful resources for the Viking Rise guild.",
+    "meta.contactsDescription": "GUL leadership contacts and guild updates.",
     "home.eyebrow": "GUL • Viking Rise",
     "home.heroTitle": "Let the ravens carry our name.",
     "home.heroText": "From the fjords to the front lines. GUL fights together, holds its ground, and leaves its mark.",
@@ -260,7 +255,7 @@ const translations = {
     "migration.requirementsTitle": "Before You Set Sail",
     "migration.reqPower": "Power requirements: ask our R4s about the current threshold.",
     "migration.reqActivity": "Stand with the guild in events and kingdom wars.",
-    "migration.reqContact": "Stay connected through Discord or our main guild channel.",
+    "migration.reqContact": "Stay reachable by guild leadership.",
     "migration.reqRecord": "Arrive with a clean record: no history of betrayal, harassment, or deliberate disruption in your previous kingdom.",
     "migration.formTitle": "Claim Your Place",
     "migration.nickname": "In-game nickname",
@@ -327,9 +322,6 @@ const translations = {
     "contacts.eyebrow": "Reach GUL",
     "contacts.title": "Send a Raven",
     "contacts.intro": "Find your crew, reach the leader, or prepare for your next campaign.",
-    "contacts.discordTitle": "The Guild Hall",
-    "contacts.discordText": "Join GUL on Discord. Meet the crew and stay connected with the guild.",
-    "contacts.discordLink": "Join Our Discord",
     "contacts.leadersTitle": "A Word with the Leader",
     "contacts.leadersText": "For migration, alliances, or guild questions, message The Punisher on Telegram.",
     "contacts.leadersLink": "Message on Telegram",
@@ -354,19 +346,19 @@ Object.entries(window.GUL_EXTRA_LANGUAGES || {}).forEach(([lang, dictionary]) =>
   translations[lang]['meta.homeDescription'] = dictionary['home.heroText'];
 });
 const socialCopy = {
- en:['Socials','Stay Connected','GUL Beyond the Battlefield','Find our crew on Discord, reach the leader on Telegram, and watch for GUL on YouTube.','The cameras are not rolling yet. Battles, highlights, and moments from GUL are coming soon.','Our next chapter is coming to YouTube.'],
- ru:['Соцсети','Оставайся на связи','GUL за пределами поля боя','Найди команду в Discord, свяжись с лидером в Telegram и жди GUL на YouTube.','Камеры пока не включены. Скоро здесь будут битвы, яркие моменты и жизнь GUL.','Новая глава GUL скоро на YouTube.'],
- vi:['Mạng xã hội','Giữ kết nối','GUL ngoài chiến trường','Gặp đồng đội trên Discord, liên hệ thủ lĩnh qua Telegram và đón chờ GUL trên YouTube.','Máy quay chưa bắt đầu. Trận chiến, khoảnh khắc nổi bật và đời sống GUL sẽ sớm xuất hiện.','Chương tiếp theo của GUL sắp đến YouTube.'],
- tr:['Sosyal Medya','Bağlantıda Kal','Savaş Alanının Ötesinde GUL','Discord’da ekiple buluş, Telegram’da lidere ulaş ve YouTube’da GUL’u bekle.','Kameralar henüz çalışmıyor. GUL savaşları ve unutulmaz anlar yakında burada.','GUL’un yeni bölümü yakında YouTube’da.'],
- fr:['Réseaux sociaux','Gardez le contact','GUL au-delà du champ de bataille','Retrouvez la guilde sur Discord, le chef sur Telegram et bientôt GUL sur YouTube.','Les caméras ne tournent pas encore. Batailles et temps forts de GUL arrivent bientôt.','Notre prochain chapitre arrive sur YouTube.'],
- id:['Media Sosial','Tetap Terhubung','GUL di Luar Medan Perang','Temui tim di Discord, hubungi pemimpin di Telegram, dan nantikan GUL di YouTube.','Kamera belum merekam. Pertempuran dan momen terbaik GUL segera hadir.','Bab berikutnya segera hadir di YouTube.']
+ en:['Socials','Stay Connected','GUL Beyond the Battlefield','Contact guild leadership and watch for GUL on YouTube.','The cameras are not rolling yet. Battles, highlights, and moments from GUL are coming soon.','Our next chapter is coming to YouTube.'],
+ ru:['Соцсети','Оставайся на связи','GUL за пределами поля боя','Свяжитесь с руководством гильдии и следите за новостями GUL на YouTube.','Камеры пока не включены. Скоро здесь будут битвы, яркие моменты и жизнь GUL.','Новая глава GUL скоро на YouTube.'],
+ vi:['Mạng xã hội','Giữ kết nối','GUL ngoài chiến trường','Liên hệ ban lãnh đạo và đón chờ GUL trên YouTube.','Máy quay chưa bắt đầu. Trận chiến, khoảnh khắc nổi bật và đời sống GUL sẽ sớm xuất hiện.','Chương tiếp theo của GUL sắp đến YouTube.'],
+ tr:['Sosyal Medya','Bağlantıda Kal','Savaş Alanının Ötesinde GUL','Lonca liderliğiyle iletişime geç ve GUL’un YouTube paylaşımlarını takip et.','Kameralar henüz çalışmıyor. GUL savaşları ve unutulmaz anlar yakında burada.','GUL’un yeni bölümü yakında YouTube’da.'],
+ fr:['Réseaux sociaux','Gardez le contact','GUL au-delà du champ de bataille','Contactez la direction de la guilde et retrouvez bientôt GUL sur YouTube.','Les caméras ne tournent pas encore. Batailles et temps forts de GUL arrivent bientôt.','Notre prochain chapitre arrive sur YouTube.'],
+ id:['Media Sosial','Tetap Terhubung','GUL di Luar Medan Perang','Hubungi pimpinan guild dan nantikan GUL di YouTube.','Kamera belum merekam. Pertempuran dan momen terbaik GUL segera hadir.','Bab berikutnya segera hadir di YouTube.']
 };
 Object.entries(socialCopy).forEach(([lang,copy]) => {
  Object.assign(translations[lang], {'nav.contacts':copy[0],'contacts.eyebrow':copy[1],'contacts.title':copy[2],'contacts.intro':copy[3],'contacts.youtubeTitle':'YouTube','contacts.youtubeText':copy[4],'contacts.youtubeStatus':copy[5],'cards.contactsTitle':copy[2],'cards.contactsText':copy[3],'cards.contactsAction':copy[0],'meta.contactsTitle':copy[0]+' | GUL','meta.contactsDescription':copy[3]});
 });
 
-const reviewCopy = {"en": ["Apply to GUL", "Open Discord", "Coming soon", "Ask about eligibility", "Go to application", "Required", "A Google confirmation page should open after sending. If it does not work, please contact R5.", "Viking Rise guild website"], "ru": ["Подать заявку в GUL", "Открыть Discord", "Скоро", "Уточнить требования", "Перейти к анкете", "Обязательно", "После отправки должна открыться страница подтверждения Google. Если она не работает, свяжитесь с R5.", "Сайт гильдии Viking Rise"], "vi": ["Đăng ký GUL", "Mở Discord", "Sắp ra mắt", "Hỏi về điều kiện", "Đến đơn đăng ký", "Bắt buộc", "Trang xác nhận Google sẽ mở sau khi gửi. Nếu không hoạt động, vui lòng liên hệ R5.", "Trang web bang hội Viking Rise"], "tr": ["GUL’a başvur", "Discord’u aç", "Yakında", "Katılım koşullarını sor", "Başvuruya git", "Zorunlu", "Gönderdikten sonra Google onay sayfası açılmalıdır. Çalışmazsa lütfen R5 ile iletişime geçin.", "Viking Rise lonca sitesi"], "fr": ["Postuler à GUL", "Ouvrir Discord", "Bientôt", "Demander les conditions", "Accéder au formulaire", "Obligatoire", "Une page de confirmation Google devrait s’ouvrir après l’envoi. Si cela ne fonctionne pas, contactez R5.", "Site de guilde Viking Rise"], "id": ["Daftar ke GUL", "Buka Discord", "Segera hadir", "Tanyakan persyaratan", "Ke formulir", "Wajib", "Halaman konfirmasi Google akan terbuka setelah dikirim. Jika tidak berfungsi, silakan hubungi R5.", "Situs guild Viking Rise"]};
-Object.entries(reviewCopy).forEach(([lang,values]) => Object.assign(translations[lang], Object.fromEntries(["actions.apply", "actions.discord", "status.soon", "migration.eligibility", "migration.jump", "form.required", "migration.deliveryHelp", "home.footer"].map((key,index)=>[key,values[index]]))));
+const reviewCopy = {"en": ["Apply to GUL", "Coming soon", "Ask about eligibility", "Go to application", "Required", "A Google confirmation page should open after sending. If it does not work, please contact R5.", "Viking Rise guild website"], "ru": ["Подать заявку в GUL", "Скоро", "Уточнить требования", "Перейти к анкете", "Обязательно", "После отправки должна открыться страница подтверждения Google. Если она не работает, свяжитесь с R5.", "Сайт гильдии Viking Rise"], "vi": ["Đăng ký GUL", "Sắp ra mắt", "Hỏi về điều kiện", "Đến đơn đăng ký", "Bắt buộc", "Trang xác nhận Google sẽ mở sau khi gửi. Nếu không hoạt động, vui lòng liên hệ R5.", "Trang web bang hội Viking Rise"], "tr": ["GUL’a başvur", "Yakında", "Katılım koşullarını sor", "Başvuruya git", "Zorunlu", "Gönderdikten sonra Google onay sayfası açılmalıdır. Çalışmazsa lütfen R5 ile iletişime geçin.", "Viking Rise lonca sitesi"], "fr": ["Postuler à GUL", "Bientôt", "Demander les conditions", "Accéder au formulaire", "Obligatoire", "Une page de confirmation Google devrait s’ouvrir après l’envoi. Si cela ne fonctionne pas, contactez R5.", "Site de guilde Viking Rise"], "id": ["Daftar ke GUL", "Segera hadir", "Tanyakan persyaratan", "Ke formulir", "Wajib", "Halaman konfirmasi Google akan terbuka setelah dikirim. Jika tidak berfungsi, silakan hubungi R5.", "Situs guild Viking Rise"]};
+Object.entries(reviewCopy).forEach(([lang,values]) => Object.assign(translations[lang], Object.fromEntries(["actions.apply", "status.soon", "migration.eligibility", "migration.jump", "form.required", "migration.deliveryHelp", "home.footer"].map((key,index)=>[key,values[index]]))));
 
 Object.keys(translations).forEach((lang) => {
   Object.assign(translations[lang], {
@@ -748,7 +740,7 @@ Object.assign(translations.en, {
     "kingdom.rosterTitle": "R4 Officers",
     "contacts.eyebrow": "Socials",
     "contacts.title": "Socials",
-    "contacts.intro": "Join the Discord, message leadership, and watch for YouTube soon.",
+    "contacts.intro": "Find leadership contacts and follow updates from GUL.",
     "cards.announcementsTitle": "Announcements",
     "cards.migrationTitle": "Migration",
     "cards.achievementsTitle": "Achievements",
