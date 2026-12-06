@@ -36,9 +36,9 @@ html.guild-music-shell .guild-music-toggle { z-index:10001; }
     animation-fill-mode: both;
     mix-blend-mode: normal;
   }
-  ::view-transition-old(root) { animation-name: gul-page-slide-out; }
+  ::view-transition-old(root) { animation-name: gul-page-slide-out, gul-page-focus; }
   ::view-transition-new(root) {
-    animation-name: gul-page-slide-in;
+    animation-name: gul-page-slide-in, gul-page-focus;
     animation-delay: 30ms;
   }
 }
@@ -48,4 +48,8 @@ html.guild-music-shell .guild-music-toggle { z-index:10001; }
 @keyframes gul-page-slide-in {
   from { transform: translateX(100%) scale(1.02); opacity: .78; }
   to { transform: translateX(0) scale(1); opacity: 1; }
+}
+@keyframes gul-page-focus {
+  0%, 100% { filter: blur(0); }
+  50% { filter: blur(4px); }
 }
