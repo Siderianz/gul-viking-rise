@@ -9,6 +9,53 @@
     'RocketStar':['Bring the details. We’ll make a plan.','Clear heads. Sharp strategy. Ready ranks.'],
     'CHOCBERRY':['There’s always room by the hearth.','New face or old friend, you’re welcome here.']
   };
+  const localizedGreetings={
+    ru:{
+      'STØRRI':['Есть новости? Вопрос? Дворцовые сплетни?','Пиши мне в Telegram или Discord.'],
+      'The Emperor':['Твой король слушает.','Поделись своим советом. Мы действуем сообща.'],
+      'WarKatz':['Есть дело к королеве?','Будем держать зал в порядке, а союзников рядом.'],
+      'Rogal Sandorn':['Нужен рыцарь на твоей стороне?','Мой щит к твоим услугам. Дай знать.'],
+      'SeRj':['Есть вести из-за границы?','Расскажи, что слышал. Следующая история за мной.'],
+      'RocketStar':['Расскажи подробнее. Составим план.','Ясный ум. Точная стратегия. Строй готов.'],
+      'CHOCBERRY':['У очага всегда найдётся место.','Новичок ты или давний друг, тебе здесь рады.']
+    },
+    vi:{
+      'STØRRI':['Có tin mới? Có câu hỏi? Hay chuyện phiếm chốn cung đình?','Nhắn cho mình qua Telegram hoặc Discord nhé.'],
+      'The Emperor':['Nhà vua đang lắng nghe.','Hãy góp ý. Cả vương quốc cùng tiến bước.'],
+      'WarKatz':['Có chuyện cần thưa với nữ hoàng?','Hãy giữ đại sảnh ngăn nắp và thắt chặt tình đồng minh.'],
+      'Rogal Sandorn':['Cần một hiệp sĩ sát cánh?','Khiên của ta sẽ che chở cho bạn. Cứ nhắn nhé.'],
+      'SeRj':['Có tin gì từ bên kia biên giới?','Kể mình nghe những gì bạn biết. Chuyện tiếp theo để mình mang về.'],
+      'RocketStar':['Cho mình biết chi tiết. Ta sẽ cùng lên kế hoạch.','Đầu óc tỉnh táo. Chiến lược sắc bén. Đội ngũ sẵn sàng.'],
+      'CHOCBERRY':['Bên bếp lửa luôn còn chỗ.','Dù mới đến hay là bạn cũ, bạn luôn được chào đón.']
+    },
+    tr:{
+      'STØRRI':['Haber var mı? Bir soru mu? Yoksa saray dedikodusu mu?','Telegram ya da Discord’dan bana yaz.'],
+      'The Emperor':['Kralın seni dinliyor.','Fikrini paylaş. Diyar olarak birlikte ilerleriz.'],
+      'WarKatz':['Kraliçeye iletilecek bir mesele mi var?','Salonda düzeni koruyalım, müttefiklerimizi yakın tutalım.'],
+      'Rogal Sandorn':['Yanında bir şövalyeye mi ihtiyacın var?','Kalkanım senin yanında. Haber ver yeter.'],
+      'SeRj':['Sınırların ötesinden haber mi var?','Duyduklarını anlat. Bir sonraki hikâyeyi ben getireyim.'],
+      'RocketStar':['Ayrıntıları anlat. Birlikte plan yapalım.','Sakin zihinler. Keskin strateji. Saflar hazır.'],
+      'CHOCBERRY':['Ocak başında her zaman yer var.','İster yeni gelmiş ol ister eski dost, burada hoş geldin.']
+    },
+    fr:{
+      'STØRRI':['Des nouvelles ? Une question ? Des potins de la cour ?','Écris-moi sur Telegram ou Discord.'],
+      'The Emperor':['Ton roi t’écoute.','Fais-nous part de ton avis. Le royaume avance ensemble.'],
+      'WarKatz':['Une affaire à soumettre à la reine ?','Gardons la halle en ordre et nos alliés près de nous.'],
+      'Rogal Sandorn':['Besoin d’un chevalier à tes côtés ?','Mon bouclier est à ton service. Fais-moi signe.'],
+      'SeRj':['Des nouvelles d’au-delà des frontières ?','Raconte-moi ce que tu as entendu. Je rapporterai la prochaine histoire.'],
+      'RocketStar':['Donne-moi les détails. On préparera un plan.','Des esprits lucides. Une stratégie affûtée. Des rangs prêts.'],
+      'CHOCBERRY':['Il y a toujours de la place près du foyer.','Nouveau visage ou vieil ami, tu es le bienvenu ici.']
+    },
+    id:{
+      'STØRRI':['Ada kabar? Mau tanya sesuatu? Atau ada gosip istana?','Kirim pesan ke aku lewat Telegram atau Discord.'],
+      'The Emperor':['Rajamu mendengarkan.','Sampaikan pendapatmu. Negeri ini melangkah bersama.'],
+      'WarKatz':['Ada urusan untuk sang ratu?','Mari jaga ketertiban aula dan hubungan dengan sekutu.'],
+      'Rogal Sandorn':['Butuh kesatria di sisimu?','Perisaiku siap melindungimu. Kirim kabar saja.'],
+      'SeRj':['Ada kabar dari seberang perbatasan?','Ceritakan apa yang kamu dengar. Kisah berikutnya kubawa pulang.'],
+      'RocketStar':['Ceritakan rinciannya. Kita susun rencana bersama.','Pikiran jernih. Strategi tajam. Barisan siap.'],
+      'CHOCBERRY':['Selalu ada tempat di dekat perapian.','Pendatang baru atau kawan lama, kamu selalu disambut di sini.']
+    }
+  };
   document.querySelectorAll('.officer-message').forEach((details,index)=>{
     const card=details.closest('.officer-card,.r5-command-card');
     if(!card)return;
@@ -31,13 +78,15 @@
       a.append(icon,label);options.append(a);
     });
     function localize(){
-      const copy=window.GUL_PAGE_COPY?.[document.documentElement.lang];
+      const lang=document.documentElement.lang;
+      const copy=window.GUL_PAGE_COPY?.[lang];
       const message=copy?.['kingdom.message']??'Message';
       button.textContent=message;
       button.setAttribute('aria-label',message+' · '+name);
       back.textContent=copy?.['contact.back']??'← Back';
-      heading.textContent=copy?message:greeting[0];
-      introduction.textContent=copy?.['contact.choose']??greeting[1];
+      const [title,text]=localizedGreetings[lang]?.[name]??greeting;
+      heading.textContent=title;
+      introduction.textContent=text;
     }
     localize();
     window.addEventListener('guild-language-change',localize);
