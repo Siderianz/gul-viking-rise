@@ -9,7 +9,8 @@
       const url = new URL(link.href);
       if (url.origin !== location.origin || !url.pathname.endsWith('.html') ||
           (url.pathname === location.pathname && url.search === location.search)) return;
-      if (navigate(url)) event.preventDefault();
+      const slide = event.detail > 0;
+      if (navigate(url, slide)) event.preventDefault();
     });
   }
 
@@ -19,7 +20,7 @@
     const relay = () => host.gateChanged(window);
     window.addEventListener('guild-language-change', relay);
     new MutationObserver(relay).observe(document.body, {attributes:true, attributeFilter:['class']});
-    followLinks(url => host.navigate(url));
+    followLinks((url, slide) => host.navigate(url, false, slide));
     return;
   }
 
@@ -166,17 +167,28 @@
   window.addEventListener('pagehide', save);
   new MutationObserver(update).observe(document.body, {attributes:true, attributeFilter:['class']});
 
-  function navigate(url, fromHistory = false) {
-    if (!frame && !pending && !requested && !fromHistory) return false;
+  let navigation = 0;
+  function navigate(url, fromHistory = false, slide = false) {
+    if (!frame && !pending && !requested && !fromHistory &&
+        !(slide && window.GULPageMotion?.enabled())) return false;
+    const change = ++navigation;
+    function swap(update) {
+      const commit = () => { if (change === navigation) update(); };
+      if (window.GULPageMotion) window.GULPageMotion.swap(commit, slide);
+      else commit();
+    }
     pending?.remove();
+    pending = undefined;
     if (pageURL(url) === pageURL(originalPage)) {
-      const previous = frame;
-      frame = pending = undefined;
-      document.documentElement.classList.remove('guild-music-shell');
-      previous?.remove();
-      document.title = originalTitle;
-      if (!fromHistory) history.pushState(null, '', url.href);
-      update();
+      swap(() => {
+        const previous = frame;
+        frame = undefined;
+        document.documentElement.classList.remove('guild-music-shell');
+        previous?.remove();
+        document.title = originalTitle;
+        if (!fromHistory) history.pushState(null, '', url.href);
+        update();
+      });
       return true;
     }
     const next = document.createElement('iframe');
@@ -189,16 +201,18 @@
     next.addEventListener('load', () => {
       if (pending !== next || !next.contentDocument?.querySelector('main')) return;
       clearTimeout(timeout);
-      const previous = frame;
-      frame = next;
-      pending = undefined;
-      next.hidden = false;
-      document.documentElement.classList.add('guild-music-shell');
-      previous?.remove();
-      if (!fromHistory) history.pushState(null, '', url.href);
-      document.title = next.contentDocument.title;
-      if (url.hash) next.contentDocument.getElementById(url.hash.slice(1))?.scrollIntoView();
-      update();
+      swap(() => {
+        const previous = frame;
+        frame = next;
+        pending = undefined;
+        next.hidden = false;
+        document.documentElement.classList.add('guild-music-shell');
+        previous?.remove();
+        if (!fromHistory) history.pushState(null, '', url.href);
+        document.title = next.contentDocument.title;
+        if (url.hash) next.contentDocument.getElementById(url.hash.slice(1))?.scrollIntoView();
+        update();
+      });
     }, {once:true});
     timeout = setTimeout(() => { if (pending === next) location.assign(url.href); }, 8000);
     document.body.append(next);
@@ -209,7 +223,7 @@
   window.GULMusicHost = { languageSelected, navigate, gateChanged: child => {
     if (frame?.contentWindow === child) update();
   }};
-  followLinks(navigate);
+  followLinks((url, slide) => navigate(url, false, slide));
   window.addEventListener('popstate', () => navigate(new URL(location.href), true));
   if (read(sessionStorage, 'gulMusicAllowed') === '1' && read(localStorage, 'gulMusicMuted') !== '1' &&
       !document.body.classList.contains('has-language-gate')) play();
